@@ -16,12 +16,12 @@ const blocks = [
   {
     icon: Briefcase,
     eyebrow: "experience",
-    title: "具身智能实验室 · 终端服务部",
-    meta: "2024 — 至今",
+    title: "上海中侨具身智能研究所 · 终端服务部",
+    meta: "部长 · 2024 — 至今",
     items: [
       "管 4×A10 GPU 推理集群（Ollama / vLLM / ComfyUI）",
-      "规划「终端基础 + 现代 Web 全栈」培训课程",
-      "把部门经验沉淀成可交付的知识库",
+      "带 4 个方向组、31 人，负责周任务设计与验收",
+      "自研任务看板：AI 初审 / 值班签到 / 逾期判定",
     ],
   },
   {
@@ -30,9 +30,9 @@ const blocks = [
     title: "AI 工具链 / 全栈 / 运维",
     meta: "日常工具箱",
     items: [
-      "Hermes Agent · OpenClaw · ComfyUI · Ollama · vLLM",
-      "TypeScript · React · Vue · Tailwind · Next.js",
-      "Docker · Linux · WSL · Notion API",
+      "DeepSeek Harness · Hermes Agent · OpenClaw",
+      "ComfyUI · Ollama · vLLM · TypeScript · React · Vue",
+      "Docker · Linux · WSL · 飞书开放平台",
     ],
   },
   {

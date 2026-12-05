@@ -31,20 +31,21 @@ const education = [
 
 const experience = [
   {
-    org: "具身智能实验室 · 终端服务部",
-    role: "部门管理 / 技术负责人",
+    org: "上海中侨具身智能研究所 · 终端服务部",
+    role: "部长 · 部门管理与技术负责人",
     time: "2024 — 至今",
     points: [
-      "管理 4×A10 GPU 集群，部署 Ollama / vLLM / ComfyUI 推理框架，支撑 LLM + TTS + ASR 多模态推理与前端交互的全链路交付。",
-      "整合 Coze Studio、Fay 数字人、DeepSeek 等工具链，搭建端到端 AI 服务栈。",
-      "规划并讲授「终端基础 + 现代 Web 全栈」技术培训课程，编写运维文档与最佳实践指南。",
+      "管理 4×A10 GPU 推理集群，部署 Ollama / vLLM / ComfyUI，支撑 LLM + TTS + ASR 多模态推理与前端交互的全链路交付。",
+      "带 4 个方向组（Agent / ComfyUI / 服务器 / 知识库）共 31 人，负责周任务设计、审核与知识沉淀。",
+      "设计并落地「终端基础 + 现代 Web 全栈」七周梯次课程，配自检脚本与示例图验收。",
+      "主导部门任务看板：飞书鉴权、AI 初审、值班签到与按人逾期判定。",
       "推动实验室技术知识传承与人才梯队建设。",
     ],
   },
 ];
 
 const skills = [
-  { name: "AI 全栈", detail: "Hermes Agent · OpenClaw · ComfyUI / SD WebUI · Ollama · vLLM · Coze · n8n" },
+  { name: "AI 全栈", detail: "Hermes Agent · OpenClaw · DeepSeek Harness（插件开发）· ComfyUI / SD WebUI · Ollama · vLLM" },
   { name: "编程与前端", detail: "TypeScript · React（Shadcn / MagicUI）· Vue · Tailwind CSS · Python" },
   { name: "工具与运维", detail: "Git · Docker / Podman · Linux（Ubuntu / Arch）· WSL · Notion API" },
   { name: "知识管理", detail: "Notion 体系化知识库 · 技术博客（NotionNext + Vercel）· 技术写作" },
@@ -62,9 +63,9 @@ const projects = [
     desc: "dsh-plugin-autoupdate（供应链感知的插件更新器）、dustshot（Wayland 截图标注）、awesome-dsh-plugins（去噪注册表）等。",
   },
   {
-    name: "产研社技术分享",
-    meta: "2024 — 至今 · 基准部部长",
-    desc: "组织 20+ 场内部培训，覆盖 AI 工具链、前端开发与效率方法论；对外开展技术讲座。",
+    name: "部门任务看板",
+    meta: "2025 — 至今 · 自研与运维",
+    desc: "面向 31 人四组的任务流转系统：飞书鉴权、AI 初审（MiniMax 优先、DeepSeek 兜底）、值班签到与按人逾期判定。",
   },
   {
     name: "个人技术博客",

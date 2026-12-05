@@ -71,9 +71,9 @@ function CountUp({
 const facts = [
   { icon: GraduationCap, value: 0, suffix: "", label: "2024 级 · 人工智能本科", static: true },
   { icon: MapPin, value: 0, suffix: "", label: "上海", static: true },
-  { icon: BookOpen, value: 20, suffix: "+", label: "文章" },
+  { icon: BookOpen, value: 26, suffix: "", label: "文章" },
   { icon: Users, value: 8, suffix: "人", label: "团队" },
-  { icon: GitBranch, value: 49, suffix: "", label: "公开仓库" },
+  { icon: GitBranch, value: 53, suffix: "", label: "公开仓库" },
 ];
 
 /* ---- Highlights with Tilt ---- */

@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { FileText, ExternalLink, GraduationCap, Briefcase, Wrench, Trophy } from "lucide-react";
+import { GraduationCap, Briefcase, Wrench, Trophy } from "lucide-react";
+
+import { ResumeCta } from "./resume-cta";
 
 const blocks = [
   {
@@ -110,24 +110,8 @@ export function ResumeSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
-          <Button asChild size="lg">
-            <Link href="/resume">
-              <FileText className="size-4 mr-2" />
-              查看完整简历
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a
-              href="https://visiky.github.io/resume?user=publieople"
-              target="_blank"
-              rel="noreferrer"
-            >
-              经典版
-              <ExternalLink className="size-3 ml-2 opacity-60" />
-            </a>
-          </Button>
+          <ResumeCta />
         </motion.div>
       </div>
     </section>

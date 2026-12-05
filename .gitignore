@@ -1,6 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
+# 液态 CTA 组件源许可不允许二次分发，构建时从上游拉取，不入库
+/src/vendor/
 /node_modules
 /.pnp
 .pnp.*

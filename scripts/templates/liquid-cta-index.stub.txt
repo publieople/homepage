@@ -1,0 +1,5 @@
+"use client";
+export const __stub = true;
+export function LiquidCallCta() {
+  return null;
+}

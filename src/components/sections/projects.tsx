@@ -49,7 +49,7 @@ const projects = [
     title: "终端服务部知识库",
     desc: "实验室部门站点：技术模块、项目实践与踩坑记录，持续更新。",
     tags: ["知识库", "技术写作"],
-    href: "https://publieople.github.io/lab-terminal-service/",
+    href: "https://zhongqiao-laboratory.github.io/lab-terminal-service/",
     span: "md:col-span-1",
   },
 ];
@@ -113,32 +113,52 @@ export function Projects() {
                   className="block h-full"
                 >
                   <div className="relative flex flex-col h-full">
-                    <div className="p-6 flex flex-col h-full">
-                      <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-base font-[400] text-foreground group-hover:text-primary transition-colors">
-                          {project.title}
-                        </h3>
-                        <ArrowUpRight className="size-4 text-muted-foreground/40 group-hover:text-primary/60 transition-colors shrink-0 mt-0.5" />
+                    <div className="p-6 flex flex-col h-full justify-between gap-4">
+                      <div>
+                        <div className="flex items-start justify-between mb-3">
+                          <h3 className="text-base font-[400] text-foreground group-hover:text-primary transition-colors">
+                            {project.title}
+                          </h3>
+                          <ArrowUpRight className="size-4 text-muted-foreground/40 group-hover:text-primary/60 transition-colors shrink-0 mt-0.5" />
+                        </div>
+                        <p className="text-sm font-[300] text-muted-foreground leading-relaxed">
+                          {project.desc}
+                        </p>
                       </div>
-                      <p className="text-sm font-[300] text-muted-foreground leading-relaxed flex-1">
-                        {project.desc}
-                      </p>
 
                       {/* Inline stats for the big card */}
                       {project.gradient && (
-                        <div className="flex gap-4 mt-3 mb-3">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-[400] text-primary">8人</span>
-                            <span className="text-[10px] font-[300] text-muted-foreground/60">团队</span>
+                        <>
+                          <div className="mt-5 grid grid-cols-3 gap-3 border-t border-border/40 pt-4">
+                            {[
+                              { value: "26", unit: "篇", label: "文章" },
+                              { value: "8", unit: "人", label: "团队" },
+                              { value: "14", unit: "天", label: "更新间隔" },
+                            ].map((stat) => (
+                              <div key={stat.label} className="flex flex-col gap-1">
+                                <span className="font-mono text-lg leading-none text-primary">
+                                  {stat.value}
+                                  <span className="ml-0.5 text-[10px] text-primary/70">{stat.unit}</span>
+                                </span>
+                                <span className="text-[10px] font-[300] tracking-[0.08em] text-muted-foreground/50">
+                                  {stat.label}
+                                </span>
+                              </div>
+                            ))}
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-[400] text-primary">14天/篇</span>
-                            <span className="text-[10px] font-[300] text-muted-foreground/60">频率</span>
+                          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/40">
+                            <span>教程</span>
+                            <span className="size-0.5 rounded-full bg-muted-foreground/30" />
+                            <span>工具推荐</span>
+                            <span className="size-0.5 rounded-full bg-muted-foreground/30" />
+                            <span>书评</span>
+                            <span className="size-0.5 rounded-full bg-muted-foreground/30" />
+                            <span>随笔</span>
                           </div>
-                        </div>
+                        </>
                       )}
 
-                      <div className="flex flex-wrap gap-2 mt-auto pt-3">
+                      <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
                           <Badge
                             key={tag}

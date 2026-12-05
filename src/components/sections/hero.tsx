@@ -73,14 +73,14 @@ export function Hero() {
       <StackScreen index={1} label="/hero">
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 text-center mx-auto max-w-3xl pt-24 pb-16"
+        className="relative z-10 text-center mx-auto max-w-3xl pt-20 pb-16"
       >
         {/* ─── Mono eyebrow — Linear-style metadata ─── */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative z-20 text-xs sm:text-sm text-primary/90 font-mono tracking-[0.18em] uppercase mb-8 [text-shadow:0_0_14px_var(--background),0_0_8px_var(--background)]"
+          className="relative z-20 text-xs sm:text-sm text-primary/90 font-mono tracking-[0.18em] uppercase mb-[4.5rem]"
         >
           /publieople/
         </motion.p>
@@ -99,7 +99,7 @@ export function Hero() {
                 whole orbit. The fade dissolves icons before the title. */}
             <div
               aria-hidden
-              className="absolute left-1/2 top-1/2 size-[480px] -translate-x-1/2 -translate-y-1/2 pointer-events-none origin-center scale-[0.5] sm:scale-[0.78] md:scale-[0.92]"
+              className="absolute left-1/2 top-1/2 size-[480px] -translate-x-1/2 -translate-y-1/2 pointer-events-none origin-center scale-[0.46] sm:scale-[0.62] md:scale-[0.74]"
               style={{
                 maskImage:
                   "linear-gradient(to bottom, #000 0%, #000 54%, transparent 76%)",

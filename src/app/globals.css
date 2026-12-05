@@ -481,6 +481,33 @@ html {
 }
 
 /* ============================================================
+   StackScreen liquid-glass cover
+   ------------------------------------------------------------
+   Glass while the next screen slides up, opaque once it is pinned.
+   Dark keeps the previous page's glow bleeding through; light turns
+   opaque earlier, because a translucent veil over the near-black hero
+   avatar left a visible smudge behind the About title.
+   ============================================================ */
+.stack-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.05) 16%,
+    color-mix(in oklab, var(--background) 82%, transparent) 40%,
+    var(--background) 64%
+  );
+}
+
+:root[data-mode="light"] .stack-veil {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 72%, transparent) 0%,
+    color-mix(in oklab, var(--background) 94%, transparent) 26%,
+    var(--background) 48%
+  );
+}
+
+/* ============================================================
    (Removed) legacy page-edge divider lines.
    The full-page cover stack now uses StackScreen's liquid-glass title
    bar + page number + scanning light for per-page identity, so the old

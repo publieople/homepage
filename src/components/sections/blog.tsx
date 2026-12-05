@@ -6,25 +6,25 @@ import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 const blogPosts = [
   {
-    title: "操作系统安装",
-    desc: "从零开始安装操作系统的完整指南，适合新手入门。",
-    href: "https://www.notion.so/1a966ad7c9c4818f9093f020bee982de",
-    meta: "教程",
-    readTime: "~15 分钟",
+    title: "Pulse — 给 Windows 配一个现代文件管理器",
+    desc: "多窗格工作区、拼音整盘搜索、空格预览，还有一个先给方案再动手的助手。",
+    href: "https://blog.for-people.cn/article/pulse",
+    meta: "工具推荐",
+    readTime: "~6 分钟",
   },
   {
-    title: "Notion — 最好的笔记(?)软件",
-    desc: "为什么 Notion 可能是最适合你的笔记工具，以及如何用好它。",
-    href: "https://www.notion.so/Notion-13c66ad7c9c481a0a126de7b5136f0fa",
-    meta: "工具推荐",
-    readTime: "~10 分钟",
+    title: "优雅的文件管理",
+    desc: "把目录、命名、搜索、备份这四件事定死，剩下的交给习惯。",
+    href: "https://blog.for-people.cn/article/elegant_file_management",
+    meta: "教程",
+    readTime: "~8 分钟",
   },
   {
     title: "电脑高手速成班",
-    desc: "结构化技术教程，带你从零开始成为电脑高手。",
-    href: "https://www.notion.so/9ed66ad7c9c483cf839081223d50a9fd",
+    desc: "结构化技术教程，从零把计算机基础、命令行与常用工具跑通。",
+    href: "https://blog.for-people.cn/article/computer_pro_crash_course",
     meta: "系列教程",
-    readTime: "持续更新",
+    readTime: "~20 分钟",
   },
 ];
 
@@ -146,34 +146,20 @@ export function Blog() {
       </div>
 
       {/* Horizontal scroll container — bleeds outside the max-w boundary */}
-      <div className="relative px-6">
-        {/* Scroll hint */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="ml-auto mr-10 mb-3 hidden sm:flex items-center justify-end gap-1.5 text-[10px] font-[300] text-muted-foreground/30"
-        >
-          <span>滚动浏览</span>
-          <ChevronRight className="size-3 animate-pulse" />
-        </motion.div>
-
+      <div className="relative">
         <div
           ref={sectionRef}
-          className="flex gap-4 pb-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+          className="flex gap-4 pb-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-6 md:pr-16 scroll-pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",
             WebkitOverflowScrolling: "touch",
           }}
         >
-          <div className="shrink-0 w-[calc((100vw-48px-80px-16px)/2)] sm:w-[calc((100vw-48px-560px)/12)] hidden sm:block" />
           {blogPosts.map((post, i) => (
             <BlogCard key={post.title} post={post} index={i} />
           ))}
           <AllPostsCard />
-          <div className="shrink-0 w-[calc((100vw-48px-80px-16px)/2)] sm:w-[calc((100vw-48px-560px)/12)] hidden sm:block" />
         </div>
       </div>
 

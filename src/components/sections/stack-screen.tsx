@@ -40,10 +40,8 @@ export function StackScreen({ veil = false, className, children }: StackScreenPr
       {veil && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-0 pointer-events-none"
+          className="stack-veil absolute inset-0 z-0 pointer-events-none"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 16%, color-mix(in oklab, var(--background) 72%, transparent) 46%, var(--background) 74%)",
             backdropFilter: "blur(18px) saturate(150%)",
             WebkitBackdropFilter: "blur(18px) saturate(150%)",
           }}

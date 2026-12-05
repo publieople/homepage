@@ -16,7 +16,6 @@ import {
 import { SiArchlinux, SiDocker } from "@icons-pack/react-simple-icons";
 import { QuickerIcon } from "@/components/sections/quicker-icon";
 import { AdobePhotoshopIcon } from "@/components/sections/adobe-photoshop-icon";
-import { DotGrid } from "@/components/ui/dot-grid";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { StackScreen } from "@/components/sections/stack-screen";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -66,8 +65,8 @@ export function Hero() {
       {/* ── Aurora: multi-color glow blobs following the pointer ── */}
       <AuroraBackground blur={96} />
 
-      {/* ── Dynamic dot grid background (faint, engineering feel) ── */}
-      <DotGrid spacing={30} dotSize={1.2} baseOpacity={0.07} />
+      {/* The dot texture is global now (AmbientBackground -> FlickeringGrid);
+          a second grid here made the hero look twice as dense as the rest. */}
 
       {/* ── Scroll-parallax content container ── */}
       <StackScreen index={1} label="/hero">

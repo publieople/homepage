@@ -129,7 +129,10 @@ export function ResumeCta() {
         const style = document.createElement("style")
         style.textContent =
           ".motion-body,.stage{background:transparent!important}" +
-          ".motion-frame,.stage{overflow:visible!important}" +
+        // Every wrapper on the way up must let the glow out: .motion-body keeps
+        // overflow:hidden from the engine, and that is what printed the 579x240
+        // rectangle the glow was clipped to.
+        ".motion-frame,.motion-body,.stage{overflow:visible!important}" +
           ".stage{padding:0!important;height:240px!important}" +
           ".icon-btn{background-color:transparent!important;color:var(--foreground)!important;border-color:var(--border)!important}" +
           ".icon-btn:hover{background-color:color-mix(in oklab,var(--foreground) 8%,transparent)!important;border-color:color-mix(in oklab,var(--foreground) 30%,transparent)!important}" +
@@ -137,8 +140,10 @@ export function ResumeCta() {
         // The canvas is 607x419 while the pill is 287x99, so on a light page its
         // rectangle shows as a faint frame around the glow. Fade the outer band
         // instead of drawing the whole buffer edge.
-        ".liquid-canvas{-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 56%,transparent 100%)!important;" +
-        "mask-image:radial-gradient(72% 72% at 50% 50%,#000 56%,transparent 100%)!important}" +
+        // closest-side keeps the fade inside the buffer: a percentage size larger
+        // than the box left the corners ~70% opaque, which read as a rectangle.
+        ".liquid-canvas{-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 58%,transparent 93%)!important;" +
+        "mask-image:radial-gradient(closest-side at 50% 50%,#000 58%,transparent 93%)!important}" +
         // The engine draws a 2px purple ring at inset -6px for :focus-visible,
         // which reads as a stray outline on a pill that deforms. Keep a visible
         // focus cue, but make it thin, theme-aware and hugging the pill.

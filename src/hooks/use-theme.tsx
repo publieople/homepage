@@ -41,8 +41,11 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
-  const [mode, setModeState] = useState<Mode>("light");
-  const [mounted, setMounted] = useState(false);
+  // SSR-safe initial value: the inline script in layout.tsx has already put
+  // linear→dark on <html> before paint, so starting from "dark" keeps the first
+  // client render identical to the server markup (no hydration mismatch) and
+  // avoids a one-frame flash of the wrong sun/moon icon.
+  const [mode, setModeState] = useState<Mode>("dark");
 
   // Hydrate from localStorage on mount
   useEffect(() => {
@@ -59,8 +62,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const resolvedMode = storedMode ?? getSystemMode(resolvedTheme);
     setModeState(resolvedMode);
     document.documentElement.dataset.mode = resolvedMode;
-
-    setMounted(true);
   }, []);
 
   // Listen for system preference changes

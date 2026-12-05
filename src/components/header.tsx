@@ -2,7 +2,8 @@
 
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence, useScroll } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { ModeToggle } from "@/components/mode-toggle";
@@ -22,22 +23,28 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const active = useActiveSection();
+  const pathname = usePathname();
+  // On sub-pages (/resume/) the section anchors do not exist here, so link
+  // back to the home page instead of silently swallowing the click.
+  const onHome = pathname === "/" || pathname === "";
 
   // Use framer-motion's useScroll instead of window.addEventListener("scroll")
-  // Taste Skill Section 5.D: window.addEventListener("scroll") is banned
+  // Taste Skill Section 5.D: window.addEventListener("scroll") is banned.
+  // useMotionValueEvent subscribes for the component lifetime and unsubscribes
+  // on unmount — unlike scrollY.on(), which leaked one listener per render.
   const { scrollY } = useScroll();
-  scrollY.on("change", (latest) => {
-    const isScrolled = latest > 20;
-    if (isScrolled !== scrolled) setScrolled(isScrolled);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 20);
   });
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMenuOpen(false);
+    if (!onHome) return; // sub-page: let the browser follow /#about
     e.preventDefault();
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
-    setMenuOpen(false);
   };
 
   return (
@@ -54,7 +61,7 @@ export function Header() {
         {/* Section indicator — frosted-glass pill, current page slug.
             Enter/exit both dissolve through a frosted-glass blur. */}
         <a
-          href="#"
+          href={onHome ? "#" : "/"}
           className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground"
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -76,7 +83,7 @@ export function Header() {
           {navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={onHome ? item.href : `/${item.href}`}
               onClick={(e) => handleNav(e, item.href)}
               className="px-3 py-2 text-xs font-[400] text-muted-foreground hover:text-foreground transition-colors"
             >
@@ -110,7 +117,7 @@ export function Header() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={onHome ? item.href : `/${item.href}`}
                 onClick={(e) => handleNav(e, item.href)}
                 className="px-3 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >

@@ -36,7 +36,7 @@ src/
 | **Resume** | ✅ Done | 4-card summary + in-site page `/resume/`, external classic resume link |
 | **Contact** | ✅ Done | Big cards, icon bouncing, brand color bleed, SiBilibili, SiGithub |
 | **SectionNav** | ✅ Done | Right-side nav with IntersectionObserver active tracking |
-| **Scroll snap** | ✅ Done | Six screens, CSS-only `scroll-snap-type: y mandatory` on `html[data-snap=on]`; `SnapGuard` turns it off when content overflows or viewport < 768px |
+| **Scroll snap** | ✅ Done | Six screens, CSS-only `scroll-snap-type: y proximity` on `html[data-snap=on]`; tail screens size to content; `SnapGuard` turns snapping off only when a pinned stack screen overflows or viewport < 768px |
 | **Favicon / OG** | ✅ Done | `logo.svg` + generated png/ico set, `public/og.png` 1200×630 |
 | **Theme Toggle** | ✅ Done | Dark/light mode, view-transition clip animation |
 

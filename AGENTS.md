@@ -36,7 +36,8 @@ src/
 | **Resume** | ✅ Done | 4-card summary + in-site page `/resume/`, external classic resume link |
 | **Contact** | ✅ Done | Big cards, icon bouncing, brand color bleed, SiBilibili, SiGithub |
 | **SectionNav** | ✅ Done | Right-side nav with IntersectionObserver active tracking |
-| **Scroll snap** | ✅ Done | Six screens, CSS-only `scroll-snap-type: y proximity` on `html[data-snap=on]`; tail screens size to content; `SnapGuard` turns snapping off only when a pinned stack screen overflows or viewport < 768px |
+| **Paging** | ✅ Done | Swiper vertical paging (`src/components/page-pager.tsx`) on hover-capable desktop ≥ 1024×860: one wheel notch / ^v / PageDown moves exactly one screen |
+| **Scroll snap (fallback)** | ✅ Done | Flow mode for touch, narrow and short windows: six screens, CSS-only `scroll-snap-type: y proximity` on `html[data-snap=on]`; tail screens size to content; `SnapGuard` turns snapping off only when a pinned stack screen overflows or viewport < 768px |
 | **Favicon / OG** | ✅ Done | `logo.svg` + generated png/ico set, `public/og.png` 1200×630 |
 | **Theme Toggle** | ✅ Done | Dark/light mode, view-transition clip animation |
 
@@ -58,6 +59,11 @@ src/
 - `KeyboardPager` (`src/components/keyboard-pager.tsx`) turns PageDown/PageUp/Space/Home/End into one-section-at-a-time jumps, measured from the `.snap-marker` spans and the tail screens, because sticky screens cannot be measured by viewport rect
 - The hero compresses itself under `max-height: 820px` (`#hero .hero-content` / `.hero-hint` in `globals.css`) so a 1280×720 window still fills exactly one screen and snapping stays on
 - Inside `.snap-stack` the snap points come from invisible `.snap-marker` spans (one per screen, parked at `i / height`%), **not** from the screens themselves: the three screens are `position: sticky`, and once pinned they all report the same visual position, so their snap areas collapse into one and scrolling up cannot return through them. Do not re-add `scroll-snap-align` to stack screens.
+- `PagePager` decides once per resize: fine pointer + ≥ 1024px wide + ≥ 860px tall → Swiper paging (`html[data-pager=on]`), otherwise the old flow layout with snapping and `KeyboardPager`. It also drops back to flow if any screen's in-flow content is taller than the viewport (`window.__pagerOverflow` holds the measurements)
+- Pager navigation is push-only: header links and the right-side dots dispatch `window.dispatchEvent(new CustomEvent("pager:go", { detail: { id } }))` and mirror the hash with `history.replaceState`. Do **not** write `location.hash` in pager mode — the browser then scrolls the `overflow:hidden` Swiper container by itself and the page lands one screen past the target. Swiper's own `HashNavigation` module has the same off-by-one and is deliberately not loaded
+- Slides are transparent and the page background continues behind them, so use plain vertical paging, not `effect="cards"`: a deck stacks neighbouring slides on top of each other and every screen shows through
+- `.page-swiper` is `100dvh` but `.swiper-wrapper` must keep its natural height; setting the wrapper to one viewport piles every slide at the top
+- The footer renders inside the last (contact) slide, not as its own screen
 - Each section uses `#<section-id>` anchors for SectionNav
 - Contact icon sourcing priority: (1) @lobehub/icons, (2) @icons-pack/react-simple-icons, (3) official SVG, (4) lucide
 

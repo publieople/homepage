@@ -170,7 +170,7 @@ export function ResumeCta() {
   const live = canLiquid && mod && !mod.__stub ? mod.LiquidCallCta : null
 
   return (
-    <div ref={wrapRef} className="mt-4">
+    <div ref={wrapRef} className="resume-cta mt-4">
       {live ? (
         <div ref={hostRef} className="flex justify-center">
           {React.createElement(live, { options, className: "w-full max-w-[579px]" })}

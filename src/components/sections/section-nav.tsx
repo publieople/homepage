@@ -23,6 +23,11 @@ export function SectionNav() {
   const active = useActiveSection();
 
   const scrollTo = (id: string) => {
+    if (document.documentElement.dataset.pager === "on") {
+      window.dispatchEvent(new CustomEvent("pager:go", { detail: { id } }));
+      history.replaceState(null, "", `#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };

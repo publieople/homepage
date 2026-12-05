@@ -530,3 +530,61 @@ html {
    bar + page number + scanning light for per-page identity, so the old
    hairline / violet-glow ::before/::after markers are gone.
    ============================================================ */
+
+/* ============================================================
+   Pager mode (Swiper)
+   ------------------------------------------------------------
+   Swiper pins its wrapper to the viewport and translates it, so the
+   document never scrolls. Every screen therefore has to fit exactly one
+   viewport: PagePager only enables this mode when the window is wide and
+   tall enough, and falls back to the snapping flow layout otherwise.
+   ============================================================ */
+html[data-pager="on"] body {
+  overflow: hidden;
+}
+
+/* Only the container is viewport-sized; the wrapper must stay as tall as all
+   slides, otherwise Swiper's translate has no room and every slide piles up
+   at the top of the container. */
+html[data-pager="on"] .page-swiper {
+  height: 100dvh;
+}
+
+html[data-pager="on"] .page-swiper .swiper-slide {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Plain vertical paging: the wrapper is translated by one viewport, so only
+   the active screen is inside the clipped container and the page background
+   stays continuous behind the transparent screens. */
+
+html[data-pager="on"] .pager-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* The section used to be its own 100dvh screen; inside a slide it fills the
+   remaining space so a footer can sit under the last one. */
+html[data-pager="on"] .pager-screen > section.snap-screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+/* The liquid CTA vendor surface reserves 540px for its own demo layout; the
+   resume screen draws a single 240px row, so clamp the host (inline style wins
+   over classes, hence !important). */
+.resume-cta [data-motion-surface] {
+  height: 240px !important;
+  min-height: 0 !important;
+}
+
+/* Hero keeps its StackScreen shell, which expects to fill the screen. Scope
+   this to the hero: a plain "> div" rule also forces the blog/resume/contact
+   content blocks to fill the section and pushes their headings under the
+   fixed header. */
+html[data-pager="on"] .pager-screen > section#hero > div {
+  height: 100%;
+}

@@ -9,12 +9,14 @@ const FLOW_IDS = ["blog", "resume", "contact"];
 /**
  * Returns the id of the currently-visible page section across the whole page.
  *
- * The first three sections (hero/about/projects) live inside a sticky ScrollStack
- * where every pinned layer still occupies the viewport, so a plain
- * IntersectionObserver reports them all as visible and never advances. Instead
- * we read the stack's own computed covering-screen index (exposed as
- * data-active) for those, and use getBoundingClientRect() for the trailing flow
- * sections.
+ * Two layouts are supported:
+ *  - pager mode: Swiper owns the scroll, so the active screen is whatever it
+ *    last announced through the "pager:change" event;
+ *  - flow mode: the first three sections live inside a sticky ScrollStack where
+ *    every pinned layer still occupies the viewport, so a plain
+ *    IntersectionObserver reports them all as visible and never advances. We
+ *    read the stack's own computed covering-screen index (data-active) instead
+ *    and use getBoundingClientRect() for the trailing flow sections.
  */
 export function useActiveSection() {
   const [active, setActive] = useState("hero");
@@ -23,6 +25,7 @@ export function useActiveSection() {
   useEffect(() => {
     const stack = document.querySelector('[data-od-id="stack"]');
     const vhMiddle = () => window.innerHeight * 0.4;
+    const pagerOn = () => document.documentElement.dataset.pager === "on";
 
     const getStackActive = () => {
       const idx = stack ? Number(stack.getAttribute("data-active") ?? "1") : 1;
@@ -39,7 +42,15 @@ export function useActiveSection() {
       return chosen ?? "hero";
     };
 
+    const commit = (next: string) => {
+      if (prev.current !== next) {
+        prev.current = next;
+        setActive(next);
+      }
+    };
+
     const update = () => {
+      if (pagerOn()) return;
       let next = "hero";
       if (stack) {
         const r = stack.getBoundingClientRect();
@@ -51,15 +62,18 @@ export function useActiveSection() {
       } else {
         next = getFlowActive();
       }
-      if (prev.current !== next) {
-        prev.current = next;
-        setActive(next);
-      }
+      commit(next);
+    };
+
+    const onPager = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail;
+      if (detail?.id) commit(detail.id);
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    window.addEventListener("pager:change", onPager);
 
     // When the stack recomputes its covering screen it writes data-active;
     // reflect that into the label without waiting for a scroll event.
@@ -71,6 +85,7 @@ export function useActiveSection() {
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      window.removeEventListener("pager:change", onPager);
       mo?.disconnect();
     };
   }, []);

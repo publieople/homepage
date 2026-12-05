@@ -19,7 +19,7 @@ const navItems = [
 ];
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrollPast, setScrollPast] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const active = useActiveSection();
@@ -34,13 +34,33 @@ export function Header() {
   // on unmount — unlike scrollY.on(), which leaked one listener per render.
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 20);
+    setScrollPast(latest > 20);
   });
+
+  // Pager mode never scrolls the document, so the frosted bar follows the
+  // active screen instead of the scroll offset.
+  const pagerOn =
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.pager === "on";
+  const scrolled = pagerOn ? active !== "hero" : scrollPast;
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setMenuOpen(false);
     if (!onHome) return; // sub-page: let the browser follow /#about
     e.preventDefault();
+    // Swiper translates its own container, so scrollIntoView cannot reach a
+    // slide; the hash is what HashNavigation listens to.
+    if (document.documentElement.dataset.pager === "on") {
+      // Pager mode: ask the pager to slide, then mirror the hash without
+      // letting the browser jump (which would scroll the clipped container).
+      window.dispatchEvent(
+        new CustomEvent("pager:go", { detail: { id: href.slice(1) } })
+      );
+      if (window.location.hash !== href) {
+        history.replaceState(null, "", href);
+      }
+      return;
+    }
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });

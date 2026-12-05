@@ -117,22 +117,16 @@ export function Contact() {
           ))}
         </motion.div>
 
-        {/* Signature with glow */}
+        {/* Signature glow line — the copyright itself lives in the footer, so it
+            is not repeated here. */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="relative mt-16 text-center"
+          className="relative mt-12 flex justify-center"
         >
-          <p className="text-[10px] font-[300] text-muted-foreground/30">
-            基于 Next.js + Tailwind CSS 用心构建
-          </p>
-          <p className="text-sm font-[300] text-muted-foreground/50 mt-2 tracking-wider">
-            © {new Date().getFullYear()} 人民公仆 / Publieople
-          </p>
-          {/* Glow line */}
-          <div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          <div className="h-px w-16 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
         </motion.div>
       </div>
     </section>

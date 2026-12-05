@@ -55,6 +55,7 @@ src/
 - Snapping: each section is `.snap-screen` (100dvh, `scroll-snap-align: start`); the hero/about/projects stack is `.snap-stack` with height = 3 × 100dvh. Never add snapping to a `div` — the scroll container is `documentElement`
 - Snapping is `scroll-snap-type: y proximity` (not mandatory): a half-screen stop stays legal, so keyboard paging and `scrollIntoView` land on snap points instead of being yanked back
 - SnapGuard (mounted in `page.tsx`) only measures the pinned stack screens (`.snap-stack > .snap-screen`): if one outgrows the viewport it switches snapping off and un-pins the stack. Tail screens (blog/resume/contact) may grow and simply scroll
+- `KeyboardPager` (`src/components/keyboard-pager.tsx`) turns PageDown/PageUp/Space/Home/End into one-section-at-a-time jumps, measured from the `.snap-marker` spans and the tail screens, because sticky screens cannot be measured by viewport rect
 - The hero compresses itself under `max-height: 820px` (`#hero .hero-content` / `.hero-hint` in `globals.css`) so a 1280×720 window still fills exactly one screen and snapping stays on
 - Inside `.snap-stack` the snap points come from invisible `.snap-marker` spans (one per screen, parked at `i / height`%), **not** from the screens themselves: the three screens are `position: sticky`, and once pinned they all report the same visual position, so their snap areas collapse into one and scrolling up cannot return through them. Do not re-add `scroll-snap-align` to stack screens.
 - Each section uses `#<section-id>` anchors for SectionNav

@@ -588,3 +588,82 @@ html[data-pager="on"] .pager-screen > section.snap-screen {
 html[data-pager="on"] .pager-screen > section#hero > div {
   height: 100%;
 }
+
+/* ==========================================================================
+   Ambient background
+   Fixed behind the transparent screens. The pager translates a container, so a
+   fixed layer never scrolls with a slide and every screen keeps the same sky.
+   ========================================================================== */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-field {
+  position: absolute;
+  inset: -25% -15%;
+  background:
+    radial-gradient(34% 40% at 16% 10%, color-mix(in oklab, #6f6bff 30%, transparent), transparent 70%),
+    radial-gradient(30% 34% at 84% 18%, color-mix(in oklab, #22d3ee 22%, transparent), transparent 72%),
+    radial-gradient(32% 36% at 66% 92%, color-mix(in oklab, #f472b6 18%, transparent), transparent 72%),
+    radial-gradient(26% 30% at 28% 78%, color-mix(in oklab, #8b5cf6 20%, transparent), transparent 72%);
+  filter: blur(70px) saturate(115%);
+  opacity: 0.55;
+  animation: ambient-drift 32s ease-in-out infinite alternate;
+  transition: filter 900ms ease;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(72% 60% at 50% 40%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(72% 60% at 50% 40%, #000 18%, transparent 78%);
+  opacity: 0.34;
+}
+
+.ambient-sheen {
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(115deg, transparent 34%, color-mix(in oklab, var(--foreground) 5%, transparent) 46%, transparent 58%);
+  animation: ambient-sheen 26s linear infinite;
+  opacity: 0.55;
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 45%, color-mix(in oklab, #000 42%, transparent) 100%);
+}
+
+@keyframes ambient-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50% { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.02); }
+}
+
+@keyframes ambient-sheen {
+  0% { transform: translate3d(-12%, 0, 0); }
+  100% { transform: translate3d(12%, 0, 0); }
+}
+
+html[data-active="about"] .ambient-field { filter: blur(70px) saturate(115%) hue-rotate(18deg); }
+html[data-active="projects"] .ambient-field { filter: blur(70px) saturate(120%) hue-rotate(-24deg); }
+html[data-active="blog"] .ambient-field { filter: blur(70px) saturate(120%) hue-rotate(46deg); }
+html[data-active="resume"] .ambient-field { filter: blur(70px) saturate(110%) hue-rotate(-8deg); }
+html[data-active="contact"] .ambient-field { filter: blur(70px) saturate(105%) hue-rotate(70deg); }
+
+:root[data-mode="light"] .ambient-field { opacity: 0.4; }
+:root[data-mode="light"] .ambient-grid { opacity: 0.6; }
+:root[data-mode="light"] .ambient-vignette { background: radial-gradient(120% 90% at 50% 45%, transparent 52%, color-mix(in oklab, #6b7280 20%, transparent) 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-field,
+  .ambient-sheen { animation: none; }
+}

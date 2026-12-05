@@ -133,7 +133,20 @@ export function ResumeCta() {
           ".stage{padding:0!important;height:240px!important}" +
           ".icon-btn{background-color:transparent!important;color:var(--foreground)!important;border-color:var(--border)!important}" +
           ".icon-btn:hover{background-color:color-mix(in oklab,var(--foreground) 8%,transparent)!important;border-color:color-mix(in oklab,var(--foreground) 30%,transparent)!important}" +
-          ".icon-btn svg{width:18px;height:18px}"
+          ".icon-btn svg{width:18px;height:18px}" +
+        // The canvas is 607x419 while the pill is 287x99, so on a light page its
+        // rectangle shows as a faint frame around the glow. Fade the outer band
+        // instead of drawing the whole buffer edge.
+        ".liquid-canvas{-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 56%,transparent 100%)!important;" +
+        "mask-image:radial-gradient(72% 72% at 50% 50%,#000 56%,transparent 100%)!important}" +
+        // The engine draws a 2px purple ring at inset -6px for :focus-visible,
+        // which reads as a stray outline on a pill that deforms. Keep a visible
+        // focus cue, but make it thin, theme-aware and hugging the pill.
+        ".liquid-btn:focus-visible::after{" +
+        "inset:-2px!important;border-radius:9999px!important;" +
+        "border:1px solid color-mix(in oklab,var(--foreground) 55%,transparent)!important" +
+        "}" +
+        ".liquid-btn:focus:not(:focus-visible)::after{content:none!important;border:0!important}"
         root.appendChild(style)
         window.dispatchEvent(new Event("resize"))
       }

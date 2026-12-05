@@ -10,10 +10,12 @@ import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 import { SectionNav } from "@/components/sections/section-nav";
 import { PagePager } from "@/components/page-pager";
+import { AmbientBackground } from "@/components/ambient-background";
 
 export default function Home() {
   return (
     <>
+      <AmbientBackground />
       <Header />
       <PagePager
         screens={[

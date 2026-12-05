@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-05T13:49:40.674Z",
+  "posts": [
+    {
+      "title": "Pulse — 给 Windows 配一个现代文件管理器",
+      "href": "https://blog.for-people.cn/article/pulse",
+      "date": "2026-12-05",
+      "desc": "Windows 开源文件管理器，多窗格工作区、拼音整盘搜索、空格预览，还有一个先给方案再动手的助手。",
+      "cover": "/blog-covers/pulse.jpg"
+    },
+    {
+      "title": "LeiBox — 给页面挑一箱好玩的组件",
+      "href": "https://blog.for-people.cn/article/leibox",
+      "date": "2026-12-03",
+      "desc": "网页交互与动效的组件收藏站，83 个组件带六套框架源码，还能装 Skill 让 AI 自己搜。",
+      "cover": "/blog-covers/leibox.jpg"
+    },
+    {
+      "title": "献给阿尔吉侬的花束",
+      "href": "https://blog.for-people.cn/article/flowers_for_algernon",
+      "date": "2026-12-01",
+      "desc": "关于《献给阿尔吉侬的花束》的读后随笔：从一无所有、短暂见过光明，再到清醒地看着一切流失。",
+      "cover": "/blog-covers/flowers_for_algernon.jpg"
+    }
+  ]
+}

@@ -439,12 +439,28 @@ html {
   }
 }
 
+/* Short laptop windows (1280x720 and the like): the hero was 10px taller
+   than the viewport, which used to switch snapping off for the whole page. */
+@media (min-width: 768px) and (max-height: 820px) {
+  #hero .hero-content {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  #hero .hero-hint {
+    margin-top: 1.75rem;
+  }
+}
+
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   /* :has(.snap-screen) keeps snap off sub-pages (/resume/) that share
      the layout — without it the lone footer snap point dragged those
      pages to the bottom on load. */
   html[data-snap="on"]:has(.snap-screen) {
-    scroll-snap-type: y mandatory;
+    /* proximity, not mandatory: a half-screen stop must stay legal, otherwise
+       keyboard paging, wheel momentum and programmatic scrollIntoView all get
+       yanked back to the nearest edge. */
+    scroll-snap-type: y proximity;
     scroll-behavior: smooth;
   }
 
@@ -452,16 +468,17 @@ html {
     height: calc(var(--snap-screens, 3) * 100dvh);
   }
 
+  /* Tail screens size to their content (min-height is set above), so a screen
+     that grew — the resume screen with its CTA — scrolls instead of clipping. */
   html[data-snap="on"] .snap-screen {
-    height: 100dvh;
-    overflow: hidden;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   html[data-snap="on"] .snap-stack > .snap-screen {
     position: sticky;
     top: 0;
+    height: 100dvh;
+    overflow: hidden;
     /* Snap points inside the stack come from .snap-marker, not from the
        sticky screens: once pinned, every screen reports the same visual
        position, so their snap areas collapsed into one and scrolling up

@@ -73,7 +73,7 @@ export function Hero() {
       <StackScreen index={1} label="/hero">
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 text-center mx-auto max-w-3xl pt-20 pb-16"
+        className="hero-content relative z-10 text-center mx-auto max-w-3xl pt-20 pb-16"
       >
         {/* ─── Mono eyebrow — Linear-style metadata ─── */}
         <motion.p
@@ -304,7 +304,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.1 }}
-          className="mt-16 flex justify-center"
+          className="hero-hint mt-16 flex justify-center"
         >
           <a
             href="#about"

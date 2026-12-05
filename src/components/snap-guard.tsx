@@ -19,10 +19,14 @@ export function SnapGuard() {
     const verify = () => {
       const vh = window.innerHeight;
       const tooShort = window.innerWidth < 768;
-      const screens = Array.from(
-        document.querySelectorAll<HTMLElement>(".snap-screen")
+      // Only the sticky stack must be exactly one viewport tall: its screens are
+      // pinned and layered, so a screen that outgrows the viewport would hide
+      // content behind the next one. Tail screens (blog/resume/contact) are
+      // allowed to grow and simply scroll; snapping stays on around them.
+      const pinned = Array.from(
+        document.querySelectorAll<HTMLElement>(".snap-stack > .snap-screen")
       );
-      const overflows = screens.some((el) => el.scrollHeight > vh + 2);
+      const overflows = pinned.some((el) => el.scrollHeight > vh + 2);
       const next = tooShort || overflows ? "off" : "on";
       if (root.dataset.snap !== next) {
         root.dataset.snap = next;
@@ -34,7 +38,9 @@ export function SnapGuard() {
 
     // Content reflow (fonts, images, framer-motion reveals) can change heights.
     const observer = new ResizeObserver(verify);
-    document.querySelectorAll<HTMLElement>(".snap-screen").forEach((el) => observer.observe(el));
+    document.querySelectorAll<HTMLElement>(".snap-stack > .snap-screen").forEach((el) =>
+      observer.observe(el)
+    );
     observer.observe(document.body);
 
     window.addEventListener("resize", verify, { passive: true });

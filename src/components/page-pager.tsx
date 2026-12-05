@@ -43,7 +43,9 @@ export function PagePager({
   screens: PagerScreen[];
   footer: React.ReactNode;
 }) {
-  const [mode, setMode] = useState<"pager" | "flow" | null>(null);
+  // Flow is the default so the static export (and a no-JS visitor) still gets
+  // the full page; paging is swapped in after mount when the window qualifies.
+  const [mode, setMode] = useState<"pager" | "flow">("flow");
   const rootRef = useRef<HTMLDivElement>(null);
   const hashListener = useRef<(() => void) | null>(null);
 
@@ -110,10 +112,6 @@ export function PagePager({
     }, 700);
     return () => window.clearTimeout(timer);
   }, [mode, screens]);
-
-  if (mode === null) {
-    return <div ref={rootRef} className="opacity-0" aria-hidden />;
-  }
 
   if (mode === "flow") {
     return (

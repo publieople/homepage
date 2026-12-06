@@ -12,20 +12,26 @@ export const metadata: Metadata = {
 
 const profile = {
   name: "冯周杰",
-  alias: "人民公仆 · Publieople",
-  position: "AI 应用工程 · 部门技术负责人（31 人 / 4 组）",
+  position: "AI 应用工程 · 部门技术负责人（31 人）",
   summary:
-    "在上海中侨具身智能研究所带 4 个方向组、31 人，从 4×A10 推理集群到部门自研任务看板都能自己落地。习惯把踩过的坑写成规范与教程：七周梯次课程、任务布置规范、开源插件与 26 篇技术文章。",
+    "带 31 人、4 个方向组，能把 4×A10 集群上的模型服务一路交付到前端页面。",
   email: "z2631792752@gmail.com",
   github: "https://github.com/publieople",
 };
+
+// Three-second read: what he can do, each backed by a number.
+const capabilities = [
+  { label: "AI 工程", line: "Agent 编排 · 多模型接入与降级 · 推理部署", metric: "4×A10 集群" },
+  { label: "全栈交付", line: "Next.js · React · TypeScript · 飞书开放平台", metric: "2 个自研系统上线" },
+  { label: "团队与规范", line: "4 组 31 人 · 七周课程 · 任务看板与验收", metric: "31 人 / 4 组" },
+];
 
 const education = [
   {
     school: "上海中侨职业技术大学",
     degree: "本科 · 人工智能",
     time: "2024 — 至今",
-    detail: "主修机器学习、深度学习、计算机视觉、自然语言处理、数据结构与算法。",
+    detail: "主修机器学习、深度学习、计算机视觉、自然语言处理。",
   },
 ];
 
@@ -35,59 +41,39 @@ const experience = [
     role: "部长 · 部门管理与技术负责人",
     time: "2024 — 至今",
     points: [
-      "管理 4×A10 GPU 推理集群，部署 Ollama / vLLM / ComfyUI，支撑 LLM + TTS + ASR 多模态推理与前端交互的全链路交付。",
-      "带 4 个方向组（Agent / ComfyUI / 服务器 / 知识库）共 31 人，负责周任务设计、审核与知识沉淀。",
-      "设计并落地「终端基础 + 现代 Web 全栈」七周梯次课程，配自检脚本与示例图验收。",
-      "主导部门任务看板：飞书鉴权、AI 初审、值班签到与按人逾期判定。",
-      "推动实验室技术知识传承与人才梯队建设。",
+      "带 4 个方向组（Agent / ComfyUI / 服务器 / 知识库）共 31 人，定分工、周任务与验收标准。",
+      "管 4×A10 推理集群，部署 ComfyUI / Ollama / vLLM，支撑 LLM + TTS + ASR 全链路。",
+      "自研部门任务看板：飞书鉴权、AI 初审、值班签到与按人逾期判定。",
     ],
   },
 ];
 
 const skills = [
-  {
-    name: "AI 工程",
-    detail: "Agent 编排（Hermes / OpenClaw）· 多模型接入与降级（MiniMax → DeepSeek）· 推理部署（Ollama / vLLM / ComfyUI）· DeepSeek Harness 插件开发",
-  },
-  {
-    name: "全栈前端",
-    detail: "Next.js 16 · React 19 · TypeScript · Tailwind v4 · Swiper · Vue · shadcn/ui / Magic UI",
-  },
-  {
-    name: "基础设施",
-    detail: "Linux · Docker · systemd · HAProxy · Cloudflare DNS-01 证书 · Tailscale · 飞书开放平台",
-  },
-  {
-    name: "知识管理",
-    detail: "Notion API 集成 · NotionNext 博客（26 篇）· 部门知识库与任务规范",
-  },
+  { name: "AI 工程", detail: "Agent 编排（Hermes / OpenClaw）· 多模型接入与降级 · 推理部署（Ollama / vLLM / ComfyUI）" },
+  { name: "全栈交付", detail: "Next.js 16 · React 19 · TypeScript · Tailwind · Vue · shadcn/ui / Magic UI" },
+  { name: "基础设施", detail: "Linux · Docker · systemd · HAProxy · Cloudflare 通配证书 · 飞书开放平台" },
 ];
 
 const projects = [
   {
-    name: "个人 AI Agent 生态",
-    meta: "2025 — 至今 · 独立搭建与运维",
-    desc: "以 Hermes Agent 与 OpenClaw 为核心的个人 AI 助手系统，跨 CLI / 飞书 / Telegram，沉淀 100+ Skills 模块、cron 调度与跨会话记忆。",
-  },
-  {
-    name: "DeepSeek Harness 插件",
-    meta: "2026 · 开源",
-    desc: "dsh-plugin-autoupdate（供应链感知的插件更新器）、dustshot（Wayland 截图标注）、awesome-dsh-plugins（去噪注册表）等。",
-  },
-  {
     name: "部门任务看板",
-    meta: "2025 — 至今 · 自研与运维",
-    desc: "面向 31 人四组的任务流转系统：飞书鉴权、AI 初审（MiniMax 优先、DeepSeek 兜底）、值班签到与按人逾期判定。",
+    meta: "2025 — 至今 · 主导设计与开发",
+    desc: "31 人、4 个方向组的任务流转系统，替代微信群派活。",
   },
   {
-    name: "个人主页改版",
-    meta: "2026 · 设计与开发",
-    desc: "Next.js 16 静态站：Swiper 整屏分页、液态 CTA、Magic UI 背景；博客卡片由 RSS 与 og:image 自动同步，无需手动改代码。",
+    name: "个人主页与博客自动化",
+    meta: "2026 · 设计 / 开发 / 运维",
+    desc: "六屏整页分页的静态站，博客卡片随发布自动更新。",
   },
   {
-    name: "个人技术博客",
-    meta: "2025 — 至今 · 独立运营",
-    desc: "NotionNext（Next.js + Notion API）搭建、Vercel 部署，已发布 26 篇，覆盖 AI、效率工具与生产力教程。",
+    name: "DeepSeek Harness 插件生态",
+    meta: "2026 — 至今 · 开源作者",
+    desc: "三个开源插件：插件更新、原生音视频理解、插件注册表。",
+  },
+  {
+    name: "个人 AI Agent 生态",
+    meta: "2025 — 至今 · 独立搭建",
+    desc: "以 Hermes Agent 与 OpenClaw 为核心的工作台，沉淀 100+ Skills。",
   },
 ];
 
@@ -95,10 +81,7 @@ const awards = [
   { name: "上海市大学生计算机应用能力大赛（第十八届）", level: "三等奖", year: "2026" },
   { name: "上海市职业院校学生技能大赛 · 人工智能赛道本科组", level: "二等奖", year: "2026" },
   { name: "MCM/ICM 美国大学生数学建模竞赛", level: "成功参与奖", year: "2026" },
-  { name: "中青杯全国大学生数学建模", level: "二等奖", year: "2025" },
-  { name: "五一数学建模竞赛", level: "二等奖", year: "2025" },
-  { name: "数维杯数学建模竞赛", level: "三等奖", year: "2025" },
-  { name: "工行杯金融科技创新大赛", level: "三等奖", year: "2024" },
+  { name: "中青杯二等 · 五一建模二等 · 数维杯三等 · 工行杯三等", level: "", year: "2024-2025" },
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -135,6 +118,28 @@ export default function ResumePage() {
           <p className="mt-3 font-mono text-xs tracking-[0.14em] uppercase text-primary/80">
             {profile.position}
           </p>
+
+          {/* Three-second read: the three things an interviewer should remember,
+              each anchored to a number. Details live in the sections below. */}
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            {capabilities.map((c) => (
+              <div
+                key={c.label}
+                className="rounded-xl border border-border bg-card/40 p-4 transition-colors hover:border-primary/30"
+              >
+                <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-primary/70">
+                  {c.label}
+                </p>
+                <p className="mt-2 text-[13px] font-[300] leading-relaxed text-muted-foreground/80">
+                  {c.line}
+                </p>
+                <p className="mt-2 font-mono text-[10px] tracking-[0.06em] text-muted-foreground/40">
+                  {c.metric}
+                </p>
+              </div>
+            ))}
+          </div>
+
           <p className="mt-6 text-sm font-[300] leading-[1.85] text-muted-foreground">
             {profile.summary}
           </p>
@@ -252,7 +257,7 @@ export default function ResumePage() {
               <li key={a.name} className="flex items-baseline justify-between gap-4">
                 <span className="text-sm font-[300] text-muted-foreground/80">{a.name}</span>
                 <span className="shrink-0 font-mono text-[10px] tracking-[0.08em] text-muted-foreground/45">
-                  {a.level} · {a.year}
+                  {a.level ? `${a.level} · ${a.year}` : a.year}
                 </span>
               </li>
             ))}

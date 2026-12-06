@@ -82,7 +82,6 @@ const projects = [
 const awards = [
   { name: "上海市大学生计算机应用能力大赛（第十八届）", level: "三等奖", year: "2026" },
   { name: "上海市职业院校学生技能大赛 · 人工智能赛道本科组", level: "二等奖", year: "2026" },
-  { name: "MCM/ICM 美国大学生数学建模竞赛", level: "成功参与奖", year: "2026" },
   { name: "中青杯二等 · 五一建模二等 · 数维杯三等 · 工行杯三等", level: "", year: "2024-2025" },
 ];
 

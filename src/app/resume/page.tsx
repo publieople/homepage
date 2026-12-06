@@ -13,17 +13,19 @@ export const metadata: Metadata = {
 const profile = {
   name: "冯周杰",
   position: "AI 应用工程 · 部门技术负责人（31 人）",
+  // 自我介绍讲人、讲做事方式；具体成绩和数字放在下面经历与项目里，不在这里重复。
   summary:
-    "带 31 人、4 个方向组，能把 4×A10 集群上的模型服务一路交付到前端页面。",
+    "人工智能专业本科在读，习惯把复杂问题拆成能验证的小步，再一件一件跑通。喜欢把踩过的坑整理成规范和工具，让后来的人不必重来一遍。",
   email: "z2631792752@gmail.com",
   github: "https://github.com/publieople",
 };
 
-// Three-second read: what he can do, each backed by a number.
+// Three-second read: the craft areas only. Numbers and outcomes live in the
+// experience and project sections below, so nothing is stated twice.
 const capabilities = [
-  { label: "AI 工程", line: "Agent 编排 · 多模型接入与降级 · 推理部署", metric: "4×A10 集群" },
-  { label: "全栈交付", line: "Next.js · React · TypeScript · 飞书开放平台", metric: "2 个自研系统上线" },
-  { label: "团队与规范", line: "4 组 31 人 · 七周课程 · 任务看板与验收", metric: "31 人 / 4 组" },
+  { label: "AI 工程", line: "Agent 编排 · 多模型接入与降级 · 推理部署" },
+  { label: "全栈交付", line: "Next.js · React · TypeScript · 飞书开放平台" },
+  { label: "团队与规范", line: "分工与周任务 · 验收标准 · 课程与规范沉淀" },
 ];
 
 const education = [
@@ -133,9 +135,7 @@ export default function ResumePage() {
                 <p className="mt-2 text-[13px] font-[300] leading-relaxed text-muted-foreground/80">
                   {c.line}
                 </p>
-                <p className="mt-2 font-mono text-[10px] tracking-[0.06em] text-muted-foreground/40">
-                  {c.metric}
-                </p>
+
               </div>
             ))}
           </div>

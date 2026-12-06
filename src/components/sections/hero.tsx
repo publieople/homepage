@@ -247,7 +247,7 @@ export function Hero() {
         >
           <TypingAnimation
             className="mt-6 text-base sm:text-lg font-[300] text-muted-foreground leading-relaxed mx-auto block text-center"
-            words={["大学生", "内容创作者", "AI 工具链开发者", "Vibe Coder"]}
+            words={["AI 应用工程师", "部门技术负责人", "DSH 插件作者", "内容创作者", "开源作者"]}
             duration={120}
             pauseDelay={2000}
             loop={true}

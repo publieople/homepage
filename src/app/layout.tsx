@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 const DESCRIPTION =
-  "AI 工具链 · 智能体应用 · 自动化效率。DeepSeek Harness 插件作者、通识分享企划主理人，记录技术探索与效率实践。";
+  "AI 应用工程 · 部门技术负责人。带 31 人终端服务部，做 DeepSeek Harness 插件与 Agent 工具链，写通识文章——把复杂技术问题拆成能跑的方案。";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.for-people.cn"),

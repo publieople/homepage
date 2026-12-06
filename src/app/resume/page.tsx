@@ -70,12 +70,12 @@ const projects = [
   {
     name: "DeepSeek Harness 插件生态",
     meta: "2026 — 至今 · 开源作者",
-    desc: "三个开源插件：插件更新、原生音视频理解、插件注册表。",
+    desc: "五个开源插件：供应链感知自动更新、长会话离屏渲染优化、OmniRoute 模型管理、配置包导入导出、开机自启。",
   },
   {
     name: "个人 AI Agent 生态",
     meta: "2025 — 至今 · 独立搭建",
-    desc: "以 Hermes Agent 与 OpenClaw 为核心的工作台，沉淀 100+ Skills。",
+    desc: "以 Hermes 与 OpenClaw 为核心的 AI 助手「舰队」，沉淀 238 个 Skills。",
   },
 ];
 

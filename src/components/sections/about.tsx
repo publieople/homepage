@@ -93,7 +93,7 @@ const highlights = [
   {
     icon: Puzzle,
     label: "DSH 插件生态",
-    desc: "给 DeepSeek Harness 写自动更新、离屏渲染、模型管理与去噪注册表",
+    desc: "给 DeepSeek Harness 写自动更新、离屏渲染、模型管理、配置包与开机自启，并参与维护开源插件注册表",
     href: "https://dsh.works/awesome-dsh-plugins/",
   },
 ];
@@ -164,7 +164,7 @@ export function About() {
           </h2>
 
           <div className="space-y-6 text-base font-[300] text-muted-foreground leading-relaxed max-w-2xl">
-            <p>你好，我是人民公仆（Publieople），一名人工智能专业的大学生。我相信好的内容和技术应当是每个人都能触及的，这也是我做一切事情的出发点。现在主要在折腾 AI 工具链、智能体应用和自动化效率，把踩过的坑写成教程，也写成开源项目。</p>
+            <p>你好，我是人民公仆（Publieople），人工智能专业本科在读，也是上海中侨具身智能研究所终端服务部部长。我相信好的内容和技术应当是每个人都能触及——习惯把复杂问题拆成能验证的小步，再一件一件跑通；把踩过的坑整理成规范、教程和开源项目，让后来的人不必重来一遍。</p>
           </div>
 
           {/* Animated facts bar — no emoji */}

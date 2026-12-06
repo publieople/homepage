@@ -24,9 +24,9 @@ const links = [
   },
   {
     label: "Email",
-    href: "mailto:publieople@outlook.com",
+    href: "mailto:z2631792752@gmail.com",
     icon: Mail,
-    desc: "publieople@outlook.com",
+    desc: "z2631792752@gmail.com",
     color: "hover:bg-primary/10",
     iconColor: "group-hover:text-primary",
   },

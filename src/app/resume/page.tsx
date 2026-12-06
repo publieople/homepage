@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 const profile = {
   name: "冯周杰",
   alias: "人民公仆 · Publieople",
-  position: "AI 工具链开发与智能体应用 · 自动化效率工程师",
+  position: "AI 应用工程 · 部门技术负责人（31 人 / 4 组）",
   summary:
-    "具备 AI Agent 框架与大模型部署的完整闭环经验（从 GPU 集群管理到前端应用交付）。擅长把复杂技术问题拆解为可执行方案并推动落地，也习惯用技术写作和开源分享把经验留下来。",
-  email: "publieople@outlook.com",
+    "在上海中侨具身智能研究所带 4 个方向组、31 人，从 4×A10 推理集群到部门自研任务看板都能自己落地。习惯把踩过的坑写成规范与教程：七周梯次课程、任务布置规范、开源插件与 26 篇技术文章。",
+  email: "z2631792752@gmail.com",
   github: "https://github.com/publieople",
 };
 
@@ -45,10 +45,22 @@ const experience = [
 ];
 
 const skills = [
-  { name: "AI 全栈", detail: "Hermes Agent · OpenClaw · DeepSeek Harness（插件开发）· ComfyUI / SD WebUI · Ollama · vLLM" },
-  { name: "编程与前端", detail: "TypeScript · React（Shadcn / MagicUI）· Vue · Tailwind CSS · Python" },
-  { name: "工具与运维", detail: "Git · Docker / Podman · Linux（Ubuntu / Arch）· WSL · Notion API" },
-  { name: "知识管理", detail: "Notion 体系化知识库 · 技术博客（NotionNext + Vercel）· 技术写作" },
+  {
+    name: "AI 工程",
+    detail: "Agent 编排（Hermes / OpenClaw）· 多模型接入与降级（MiniMax → DeepSeek）· 推理部署（Ollama / vLLM / ComfyUI）· DeepSeek Harness 插件开发",
+  },
+  {
+    name: "全栈前端",
+    detail: "Next.js 16 · React 19 · TypeScript · Tailwind v4 · Swiper · Vue · shadcn/ui / Magic UI",
+  },
+  {
+    name: "基础设施",
+    detail: "Linux · Docker · systemd · HAProxy · Cloudflare DNS-01 证书 · Tailscale · 飞书开放平台",
+  },
+  {
+    name: "知识管理",
+    detail: "Notion API 集成 · NotionNext 博客（26 篇）· 部门知识库与任务规范",
+  },
 ];
 
 const projects = [
@@ -68,13 +80,21 @@ const projects = [
     desc: "面向 31 人四组的任务流转系统：飞书鉴权、AI 初审（MiniMax 优先、DeepSeek 兜底）、值班签到与按人逾期判定。",
   },
   {
+    name: "个人主页改版",
+    meta: "2026 · 设计与开发",
+    desc: "Next.js 16 静态站：Swiper 整屏分页、液态 CTA、Magic UI 背景；博客卡片由 RSS 与 og:image 自动同步，无需手动改代码。",
+  },
+  {
     name: "个人技术博客",
     meta: "2025 — 至今 · 独立运营",
-    desc: "NotionNext（Next.js + Notion API）搭建、Vercel 部署，持续输出 AI、效率工具与生产力教程。",
+    desc: "NotionNext（Next.js + Notion API）搭建、Vercel 部署，已发布 26 篇，覆盖 AI、效率工具与生产力教程。",
   },
 ];
 
 const awards = [
+  { name: "上海市大学生计算机应用能力大赛（第十八届）", level: "三等奖", year: "2026" },
+  { name: "上海市职业院校学生技能大赛 · 人工智能赛道本科组", level: "二等奖", year: "2026" },
+  { name: "MCM/ICM 美国大学生数学建模竞赛", level: "成功参与奖", year: "2026" },
   { name: "中青杯全国大学生数学建模", level: "二等奖", year: "2025" },
   { name: "五一数学建模竞赛", level: "二等奖", year: "2025" },
   { name: "数维杯数学建模竞赛", level: "三等奖", year: "2025" },
@@ -250,7 +270,7 @@ export default function ResumePage() {
             <ExternalLink className="size-3 opacity-50" />
           </a>
           <a
-            href="mailto:publieople@outlook.com"
+            href="mailto:z2631792752@gmail.com"
             className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-xs font-[300] text-muted-foreground/70 transition-colors hover:border-primary/30 hover:text-foreground"
           >
             <Mail className="size-3 opacity-50" />

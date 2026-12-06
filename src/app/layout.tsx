@@ -71,9 +71,9 @@ const PERSON_JSON_LD = {
   alternateName: ["人民公仆", "Publieople", "publieople"],
   url: "https://www.for-people.cn/",
   image: "https://www.for-people.cn/avatar.webp",
-  jobTitle: "AI 工具链开发与智能体应用 · 自动化效率工程师",
+  jobTitle: "AI 应用工程 · 部门技术负责人",
   description: DESCRIPTION,
-  email: "mailto:publieople@outlook.com",
+  email: "mailto:z2631792752@gmail.com",
   sameAs: [
     "https://github.com/publieople",
     "https://blog.for-people.cn/",

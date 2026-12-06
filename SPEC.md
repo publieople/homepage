@@ -53,7 +53,7 @@
 - 博客：`https://blog.for-people.cn/`
 - 简历：`https://github.com/publieople/resume`
 - B站：`https://space.bilibili.com/324858924`
-- Email：`publieople@outlook.com`
+- Email：`z2631792752@gmail.com`
 - Notion 文章链接（3篇精选）
 
 ## 6. 约束

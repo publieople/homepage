@@ -6,7 +6,7 @@ import { GithubIcon } from "@/components/sections/github-icon";
 export const metadata: Metadata = {
   title: "简历 | 人民公仆",
   description:
-    "冯周杰（人民公仆 / Publieople）的在线简历：人工智能本科在读，具身智能实验室终端服务部，AI 工具链与智能体应用方向。",
+    "冯周杰（人民公仆 / Publieople）的在线简历：人工智能本科在读，上海中侨具身智能研究所终端服务部部长，AI 应用工程与部门技术负责人。",
   alternates: { canonical: "https://www.for-people.cn/resume/" },
 };
 

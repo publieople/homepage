@@ -71,7 +71,7 @@ function CountUp({
 const facts = [
   { icon: GraduationCap, value: 0, suffix: "", label: "2024 级 · 人工智能本科", static: true },
   { icon: MapPin, value: 0, suffix: "", label: "上海", static: true },
-  { icon: BookOpen, value: 26, suffix: "", label: "文章" },
+  { icon: BookOpen, value: 27, suffix: "", label: "文章" },
   { icon: Users, value: 8, suffix: "人", label: "团队" },
   { icon: GitBranch, value: 53, suffix: "", label: "公开仓库" },
 ];
@@ -86,9 +86,9 @@ const highlights = [
   },
   {
     icon: Terminal,
-    label: "终端服务部 · 实验室",
-    desc: "管 4×A10 推理集群，写「终端基础 + Web 全栈」培训课与部门知识库",
-    href: "https://publieople.github.io/lab-terminal-service/",
+    label: "上海中侨具身智能研究所 · 终端服务部",
+    desc: "部长，带 4 个方向组共 31 人；管 4×A10 推理集群，讲「终端基础 + Web 全栈」培训课",
+    href: "https://zhongqiao-laboratory.github.io/lab-terminal-service/",
   },
   {
     icon: Puzzle,

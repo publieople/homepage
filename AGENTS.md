@@ -10,7 +10,7 @@ Personal homepage for 人民公仆 (Publieople).
 - Tailwind CSS v4
 - shadcn/ui (new-york style) + magicui
 - framer-motion
-- **Fonts:** Archivo (heading), Space Grotesk (body) — via next/font/google
+- **Fonts:** Archivo (heading), Space Grotesk (body), Geist Mono (等宽) — via next/font/google
 - **Icons:** @lobehub/icons (brand), @icons-pack/react-simple-icons, lucide-react
 
 ## Project Structure
@@ -30,9 +30,9 @@ src/
 | Section | Status | Key Features |
 |---------|--------|-------------|
 | **Hero** | ✅ Done | Particles, OrbitingCircles (x2 rings), TypingAnimation, parallax fade-out on scroll, 3D orbit mouse tilt |
-| **About** | ✅ Done | Lucide icons, 3D Tilt cards, animated counters (20+ 文章 / 8 人团队 / 49 仓库) |
+| **About** | ✅ Done | Lucide icons, 3D Tilt cards, animated counters (27 文章 / 8 人团队 / 53 仓库) |
 | **Projects** | ✅ Done | BentoGrid layout, hover effects |
-| **Blog** | ✅ Done | Horizontal scroll-snap cards, reading time indicators |
+| **Blog** | ✅ Done | Horizontal scroll-snap cards, 发布日期 + 构建期下载的封面 |
 | **Resume** | ✅ Done | 4-card summary + in-site page `/resume/`, external classic resume link |
 | **Contact** | ✅ Done | Big cards, icon bouncing, brand color bleed, SiBilibili, SiGithub |
 | **SectionNav** | ✅ Done | Right-side nav with IntersectionObserver active tracking |
@@ -74,7 +74,6 @@ src/
 - **apex 域名**：`https://for-people.cn` 无证书（Pages 证书只签 `www`）；要么在 Cloudflare 做 301 → www，要么把 apex 加到 Pages 自定义域名
 - Projects: add image preview hover on cards
 - Live data integration (GitHub stars, blog count)
-- Notion → Blog sync pipeline
 - Additional theme (Linear?)
 
 ## Maintenance Map
@@ -87,7 +86,7 @@ src/
 - `git add -A && git commit -m "..." && git push` — Deploy (triggers Actions)
 
 ## WSL Dev Environment
-- Filesystem: ~/projects/homepage (WSL native)
+- Filesystem: E:\Documents\deepseek-harness\default-workspace\sites\homepage（当前工作副本）
 - HTTP proxy: http://127.0.0.1:7890
 - curl localhost: `--noproxy '*'`
 - HF mirror: `HF_ENDPOINT=https://hf-mirror.com`

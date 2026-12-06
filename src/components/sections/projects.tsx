@@ -47,7 +47,7 @@ const projects = [
   },
   {
     title: "终端服务部知识库",
-    desc: "实验室部门站点：技术模块、项目实践与踩坑记录，持续更新。",
+    desc: "终端服务部技术知识库：部门介绍、技术模块、项目实践与踩坑记录，持续更新。",
     tags: ["知识库", "技术写作"],
     href: "https://zhongqiao-laboratory.github.io/lab-terminal-service/",
     span: "md:col-span-1",
@@ -131,7 +131,7 @@ export function Projects() {
                         <>
                           <div className="mt-5 grid grid-cols-3 gap-3 border-t border-border/40 pt-4">
                             {[
-                              { value: "26", unit: "篇", label: "文章" },
+                              { value: "27", unit: "篇", label: "文章" },
                               { value: "8", unit: "人", label: "团队" },
                               { value: "14", unit: "天", label: "更新间隔" },
                             ].map((stat) => (

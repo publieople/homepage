@@ -19,9 +19,9 @@
 ### P0（必须）
 - Hero 区：名字 + 定位 + 头像 + 导航锚点
 - About 区：个人简介 + 核心理念
-- Projects 区：3 个项目卡片（通识分享企划 / 电脑高手速成班 / Publieople's Blog）
-- Blog 区：3 篇精选文章入口（跳转 Notion）
-- Resume 区：链接到 GitHub resume 项目
+- Projects 区：6 个项目卡片（通识分享企划 / DSH 插件 / 开源工具 / 部门知识库），悬停高亮与外链
+- Blog 区：3 篇精选文章卡片（跳转 blog.for-people.cn），构建期抓 RSS、浏览器端再取一次 RSS 实时刷新
+- Resume 区：摘要四卡 + 站内简历页 `/resume/` + 经典版在线简历外链
 - Contact 区：GitHub / B站 / Email
 - 响应式布局（移动端 + 桌面端）
 
@@ -33,7 +33,6 @@
 
 ### P2（后续）
 - 更多主题（Linear / Vercel / Notion...）
-- 博客文章自动同步
 - 访问统计
 - Vercel 部署迁移
 
@@ -51,22 +50,22 @@
 
 - GitHub API：`https://github.com/publieople`
 - 博客：`https://blog.for-people.cn/`
-- 简历：`https://github.com/publieople/resume`
+- 简历数据源：`https://github.com/publieople/publieople`（经典版模板读取该仓库的 `resume.json`）
 - B站：`https://space.bilibili.com/324858924`
 - Email：`z2631792752@gmail.com`
-- Notion 文章链接（3篇精选）
+- 博客 RSS：`https://blog.for-people.cn/api/rss`（跨域开放，直接在浏览器端解析）
 
 ## 6. 约束
 
-- 项目路径必须放在 WSL 原生文件系统（`~/projects/`），不能放在 `/mnt/`（EPERM）
+- 当前工作副本：`E:\Documents\deepseek-harness\default-workspace\sites\homepage`（Windows 原生路径，可直接 `npm run build`）
 - 代理设置：`http://127.0.0.1:7890`
-- 头像路径：`/mnt/e/Pictures/Saved Pictures/2631792752F139A8AECF95A02DBCF0081E5142EB69.png`
+- 头像源文件：`public/avatar.webp`（仓库内已提交，不再依赖外部路径）
 
 ## 7. 验收标准
 
 - [ ] `npm run dev` 能在本地运行
 - [ ] 所有内容区块均有真实内容，无 Lorem Ipsum
-- [ ] Stripe 主题视觉风格一致（紫色渐变、正文 300 weight、干净优雅）
+- [ ] 主题视觉风格一致（Linear / Stripe 两套，标题不用紫色渐变，正文 300 weight，干净优雅）
 - [ ] 移动端布局正常，无溢出、错位
 - [ ] 主题切换器可正常工作，刷新后保持选择
 - [ ] 所有外链在新标签页打开

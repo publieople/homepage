@@ -21,7 +21,7 @@
 | 样式 | Tailwind CSS v4 |
 | UI 组件 | shadcn/ui (new-york style) |
 | 动画 | magicui + framer-motion |
-| 字体 | Archivo (标题) + Space Grotesk (正文) |
+| 字体 | Archivo (标题) + Space Grotesk (正文) + Geist Mono (等宽) |
 | 图标 | @lobehub/icons + @icons-pack/react-simple-icons + Lucide |
 | 部署 | GitHub Pages（push main → Actions 自动构建发布） |
 
@@ -34,7 +34,7 @@
 | 首页大字 / 头衔（打字机词条） | `src/components/sections/hero.tsx` |
 | 关于我 / 数据看板 / 三个方向卡片 | `src/components/sections/about.tsx` |
 | 项目卡片（标题、描述、标签、链接） | `src/components/sections/projects.tsx` |
-| 精选文章（3 篇 + 阅读时长） | `src/components/sections/blog.tsx` |
+| 精选文章（3 篇 + 封面） | `src/components/sections/blog.tsx`（数据由 `scripts/sync-blog.mjs` 抓 RSS 生成 `src/data/blog-posts.json`） |
 | 联系方式 / 社交链接 | `src/components/sections/contact.tsx` |
 | 页面标题、SEO 描述、OG 信息 | `src/app/layout.tsx` |
 | 简历摘要（教育/经历/技能/奖项） | `src/components/sections/resume-section.tsx` |
@@ -71,9 +71,9 @@ src/
 
 ## 开发环境
 
-- WSL (Arch Linux) + Windows 11
+- Windows 11（PowerShell 7）+ Node.js 22+
 - Node.js (via nvm)
-- HTTP 代理: `http://127.0.0.1:7890`
+- 抓取博客 RSS 需要外网直连；如走代理设 `HTTP_PROXY=http://127.0.0.1:7890`
 
 ## 许可证
 

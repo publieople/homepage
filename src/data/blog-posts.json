@@ -1,6 +1,13 @@
 {
-  "generatedAt": "2026-12-06T08:18:17.595Z",
+  "generatedAt": "2026-12-06T11:25:32.493Z",
   "posts": [
+    {
+      "title": "Argus — 换掉 Windows 自带的任务管理器",
+      "href": "https://blog.for-people.cn/article/argus",
+      "date": "2026-12-06",
+      "desc": "Rust 写的 Windows 任务管理器，能替换系统自带的那个，Ctrl+Shift+Esc 直接打开它，还带历史回溯和端口查找。",
+      "cover": "/blog-covers/argus.jpg"
+    },
     {
       "title": "Pulse — 给 Windows 配一个现代文件管理器",
       "href": "https://blog.for-people.cn/article/pulse",
@@ -14,13 +21,6 @@
       "date": "2026-12-03",
       "desc": "网页交互与动效的组件收藏站，83 个组件带六套框架源码，还能装 Skill 让 AI 自己搜。",
       "cover": "/blog-covers/leibox.jpg"
-    },
-    {
-      "title": "献给阿尔吉侬的花束",
-      "href": "https://blog.for-people.cn/article/flowers_for_algernon",
-      "date": "2026-12-01",
-      "desc": "关于《献给阿尔吉侬的花束》的读后随笔：从一无所有、短暂见过光明，再到清醒地看着一切流失。",
-      "cover": "/blog-covers/flowers_for_algernon.jpg"
     }
   ]
 }

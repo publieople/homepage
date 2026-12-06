@@ -39,7 +39,7 @@ const blocks = [
     icon: Trophy,
     eyebrow: "awards",
     title: "竞赛 · 建模 · 应用",
-    meta: "6 项 · 2024 — 2026",
+    meta: "7 项 · 2024 — 2026",
     items: [
       "上海市计算机应用能力大赛三等",
       "上海市职业院校技能大赛二等",

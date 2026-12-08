@@ -1,34 +1,39 @@
-"use client";
-
-import { Header } from "@/components/header";
-import { Hero } from "@/components/sections/hero";
-import { About } from "@/components/sections/about";
-import { Projects } from "@/components/sections/projects";
-import { Blog } from "@/components/sections/blog";
-import { ResumeSection } from "@/components/sections/resume-section";
-import { Contact } from "@/components/sections/contact";
-import { Footer } from "@/components/sections/footer";
-import { SectionNav } from "@/components/sections/section-nav";
-import { PagePager } from "@/components/page-pager";
-import { AmbientBackground } from "@/components/ambient-background";
+import { Preloader } from "@/components/preloader";
+import { SiteHeader } from "@/components/site-header";
+import { Hero } from "@/components/hero";
+import { Manifesto } from "@/components/manifesto";
+import { Work } from "@/components/work";
+import { Capabilities } from "@/components/capabilities";
+import { About } from "@/components/about";
+import { Blog } from "@/components/blog";
+import { Cta } from "@/components/cta";
+import { SiteFooter } from "@/components/site-footer";
+import { Rail } from "@/components/rail";
+import { Cursor } from "@/components/cursor";
+import { Motion } from "@/components/motion";
+import { GridOverlay } from "@/components/grid-overlay";
+import { PageTransition } from "@/components/transition";
 
 export default function Home() {
   return (
     <>
-      <AmbientBackground />
-      <Header />
-      <PagePager
-        screens={[
-          { id: "hero", node: <Hero /> },
-          { id: "about", node: <About /> },
-          { id: "projects", node: <Projects /> },
-          { id: "blog", node: <Blog /> },
-          { id: "resume", node: <ResumeSection /> },
-          { id: "contact", node: <Contact /> },
-        ]}
-        footer={<Footer />}
-      />
-      <SectionNav />
+      <Preloader />
+      <PageTransition />
+      <Cursor />
+      <Motion />
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <Manifesto />
+        <Work />
+        <Capabilities />
+        <About />
+        <Blog />
+        <Cta />
+      </main>
+      <SiteFooter />
+      <Rail />
+      <GridOverlay />
     </>
   );
 }

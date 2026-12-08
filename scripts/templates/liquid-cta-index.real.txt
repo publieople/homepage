@@ -1,3 +1,0 @@
-"use client";
-export const __stub = false;
-export { LiquidCallCta } from "./LiquidCallCta";

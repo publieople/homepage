@@ -3,10 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Rebuild every morning so the blog cards pick up new posts and covers even
-  # when the code has not changed. The build step fetches the RSS feed itself.
-  schedule:
-    - cron: "0 22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +40,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

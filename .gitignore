@@ -9,4 +9,7 @@ next-env.d.ts
 shots
 .preview
 .selfcheck.mjs
-
+.publish/
+.tmp-*
+livecheck.mjs
+liveclick.mjs

@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-09T05:31:37.385Z",
+  "posts": [
+    {
+      "date": "2026-12-06",
+      "title": "Argus — 换掉 Windows 自带的任务管理器",
+      "desc": "Rust 写的 Windows 任务管理器，能替换系统自带的那个，Ctrl+Shift+Esc 直接打开它，还带历史回溯和端口查找。",
+      "href": "https://blog.for-people.cn/article/argus"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Pulse — 给 Windows 配一个现代文件管理器",
+      "desc": "Windows 开源文件管理器，多窗格工作区、拼音整盘搜索、空格预览，还有一个先给方案再动手的助手。",
+      "href": "https://blog.for-people.cn/article/pulse"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "LeiBox — 给页面挑一箱好玩的组件",
+      "desc": "网页交互与动效的组件收藏站，83 个组件带六套框架源码，还能装 Skill 让 AI 自己搜。",
+      "href": "https://blog.for-people.cn/article/leibox"
+    }
+  ]
+}

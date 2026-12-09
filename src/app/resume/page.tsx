@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Monogram } from "@/components/monogram";
+import { ResumeTools } from "@/components/resume-tools";
 
 export const metadata: Metadata = {
   title: "简历 | 人民公仆",
@@ -66,9 +67,12 @@ export default function ResumePage() {
             <Monogram className="brand__mark" />
             <span className="note note--ink">人民公仆</span>
           </Link>
-          <Link href="/" className="note resume__link">
-            ← 返回主页
-          </Link>
+          <div className="tools">
+            <ResumeTools />
+            <Link href="/" className="note resume__link">
+              ← 返回主页
+            </Link>
+          </div>
         </div>
       </header>
 

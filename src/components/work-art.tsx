@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 
 export type ArtSpec = {
   label: string;
@@ -211,38 +211,46 @@ const onefeed = (): Scene => ({
   ],
 });
 
-/* ── 03 DSH 插件生态：蓝图 ── */
-const DSH_NODES = ["自动更新", "离屏渲染", "模型管理", "配置包", "开机自启"];
-const DSH_POS = DSH_NODES.map((_, i) => {
-  const a = ((-90 + i * 72) * Math.PI) / 180;
-  return { x: 400 + 250 * Math.cos(a), y: 260 + 140 * Math.sin(a) };
-});
+/* ── 03 DSH 插件生态：核心在左、五个插件在右，正交连线只走卡片之外 ── */
+const DSH_CORE = { x: 40, y: 215, w: 180, h: 80 };
+const DSH_CARD = { x: 290, w: 470, h: 58, y: 98, gap: 6 };
+const DSH_BUS_X = 258;
+const dshCardY = (i: number) => DSH_CARD.y + i * (DSH_CARD.h + DSH_CARD.gap);
+const dshCY = (i: number) => dshCardY(i) + DSH_CARD.h / 2;
 const dsh = (): Scene => ({
   plot: [
-    { t: "ellipse", cx: 400, cy: 260, rx: 250, ry: 140, c: "guide" },
-    ...DSH_POS.map((p): Shape => seg(400, 260, p.x, p.y, "guide")),
-    lbl(400, 60, "五个插件节点", "lbl lbl--sm lbl--a", "middle"),
-    lbl(40, 392, "manifest 声明", "lbl lbl--sm lbl--a"),
+    seg(DSH_CORE.x + DSH_CORE.w, 255, DSH_BUS_X, 255, "guide"),
+    seg(DSH_BUS_X, dshCY(0), DSH_BUS_X, dshCY(4), "guide"),
+    ...[0, 1, 2, 3, 4].map((i): Shape => seg(DSH_BUS_X, dshCY(i), DSH_CARD.x, dshCY(i), "guide")),
+    lbl(40, 326, "manifest 声明", "lbl lbl--sm lbl--a"),
+    lbl(40, 344, "五个插件节点", "lbl lbl--sm lbl--a"),
   ],
   build: [
-    disc(400, 260, 54),
-    disc(400, 260, 34, "acc-line"),
-    out(400, 268, "DSH", 24, "middle"),
-    ...DSH_POS.flatMap((p, i): Shape[] => [
-      plate(p.x - 75, p.y - 20, 150, 40, 6),
-      disc(p.x - 60, p.y, 3, "acc-fill"),
-      out(p.x + 8, p.y + 5, DSH_NODES[i] ?? "", 13, "middle"),
-    ]),
-    plate(40, 400, 240, 60, 6),
-    bar(56, 416, 208), bar(56, 428, 176), bar(56, 440, 120),
-    plate(620, 400, 120, 40, 6),
-    lbl(632, 425, "0.1.0-rc.8"),
+    plate(DSH_CORE.x, DSH_CORE.y, DSH_CORE.w, DSH_CORE.h, 8),
+    disc(DSH_CORE.x + 28, DSH_CORE.y + 29, 10),
+    out(DSH_CORE.x + 48, DSH_CORE.y + 36, "DSH", 20),
+    bar(DSH_CORE.x + 18, DSH_CORE.y + 54, 96), bar(DSH_CORE.x + 18, DSH_CORE.y + 66, 64),
+    ...[0, 1, 2, 3, 4].flatMap((i): Shape[] => {
+      const y = dshCardY(i);
+      return [
+        plate(DSH_CARD.x, y, DSH_CARD.w, DSH_CARD.h, 8),
+        disc(DSH_CARD.x + 16, y + 18, 4, "acc-fill"),
+        bar(DSH_CARD.x + 28, y + 15, 150, 6),
+        bar(DSH_CARD.x + 16, y + 32, 260),
+        bar(DSH_CARD.x + 16, y + 44, 180),
+      ];
+    }),
+    plate(40, 420, 720, 42, 10),
+    bar(56, 438, 300),
   ],
   live: dshLive(),
   fg: DSHP.fade,
   railBg: DSHP.line,
   railFg: DSHP.accent,
-  focus: DSH_POS.map((p): Live[] => [lr(p.x - 88, p.y - 29, 176, 58, 10, "none", "#4c8dff", 1.6)]),
+  focus: DSH_PLUGINS.map((_, i): Live[] => [
+    lr(DSH_CARD.x - 1.5, dshCardY(i) - 1.5, DSH_CARD.w + 3, DSH_CARD.h + 3, 11.5, "none", "#4c8dff", 1.6),
+    ll(DSH_BUS_X, dshCY(i), DSH_CARD.x, dshCY(i), "#4c8dff", 1.6),
+  ]),
 });
 
 /* ══════════ 成品层：真实设计 ══════════ */
@@ -538,34 +546,16 @@ const ofCard = (x: number, it: OFItem): Live[] => {
   return out;
 };
 
-/** 顶栏 / 页头 / 筛选框 / 追问条：静态外壳 */
+/** 顶栏 / 页头 / 追问条：静态外壳（可点的件在 OneFeedLive 里另画） */
 const ofChrome = (): Live[] => [
   lr(0, 0, 800, 500, 0, OF.bg),
-  // 顶栏
+  // 顶栏：品牌
   lr(40, 46, 20, 20, 6, "#141619"),
   lt(50, 60, "O", "#ffffff", 11, 600, "middle"),
   lt(68, 61, "OneFeed", OF.ink, 13, 600),
   lt(134, 60, "feed · 7 sources", OF.fade, 8, 400, undefined, "m", 1),
-  lr(236, 45, 112, 22, 11, "#f7f2e9", OF.line),
-  lr(239, 47, 36, 18, 9, OF.bg),
-  lt(257, 60, "信息流", OF.ink, 9, 500, "middle"),
-  lt(295, 60, "关注", OF.muted, 9, 400, "middle"),
-  lt(331, 60, "收藏", OF.muted, 9, 400, "middle"),
-  lc(612, 57, 9, "none", OF.fade, 1.3),
-  lp("M617.5 51.5a5.5 5.5 0 1 0 0.7 6.9", "none", OF.fade, 1.3),
-  lr(632, 45, 52, 22, 11, "none", OF.line),
-  lt(658, 59, "采集", OF.fade, 8.5, 400, "middle"),
-  lc(700, 57, 9, "none", OF.fade, 1.3),
-  lp("M703 51.5a6 6 0 1 0 0 9a7 7 0 0 1 0-9z", OF.fade),
-  lc(722, 57, 9, "none", OF.fade, 1.3),
-  lr(718.5, 53, 3.5, 3.5, 1, OF.fade),
-  lr(723, 53, 3.5, 3.5, 1, OF.fade),
-  lr(718.5, 57.5, 3.5, 3.5, 1, OF.fade),
-  lr(723, 57.5, 3.5, 3.5, 1, OF.fade),
-  lc(744, 57, 9, "none", OF.fade, 1.3),
-  lc(744, 52.5, 1.1, OF.fade),
-  lc(744, 57, 1.1, OF.fade),
-  lc(744, 61.5, 1.1, OF.fade),
+  // 三条内容通道的容器（选中态在 OneFeedLive 里）
+  lr(236, 45, 112, 22, 11, "#f9f6ee", OF.line),
   ll(40, 80, 760, 80, OF.line, 1),
   // 页头：标题 + 时间维度 + 排序
   lt(40, 99, "全部内容", OF.ink, 11.5, 600),
@@ -582,14 +572,7 @@ const ofChrome = (): Live[] => [
   lt(760, 100, "7 个平台 · 最近采集 19:51", OF.fade, 8.5, 400, "end"),
   // 平台条外框（胶囊本体是交互件，另行渲染）
   lr(40, 108, OF_RAIL_W, 28, 14, OF.bg, OF.line),
-  // 一句话筛
-  lr(40, 144, 720, 34, 10, OF.card, OF.line),
-  lc(60, 161, 4, "none", OF.fade, 1.4),
-  ll(63, 164, 67, 168, OF.fade, 1.4),
-  lt(76, 165, "用一句话筛，比如「只看今天 B 站的 AI」", OF.fade, 9.5),
-  lr(698, 150, 54, 22, 8, OF.solid),
-  lt(725, 165, "筛选", OF.solidFg, 9, 500, "middle"),
-  // 追问条
+  // 追问条：AI 追问是真实功能，这里只画界面
   lr(40, 404, 720, 44, 12, OF.card, OF.line),
   lc(64, 426, 11, "#141619"),
   lc(64, 426, 5, "none", "#ffffff", 1.4),
@@ -600,71 +583,275 @@ const ofChrome = (): Live[] => [
   lp("M734 433V421M729 426L734 421L739 426", "none", "#ffffff", 1.6),
 ];
 
+const OF_TABS = ["信息流", "关注", "收藏"];
+/** 关注 / 收藏：真实项目未登录时的空态文案（FollowingPage.tsx） */
+const OF_EMPTY: [string, string, string][] = [
+  ["关注", "你关注的人发了什么 · 平台原生关注流，不混推荐", "关注流还没有内容"],
+  ["收藏", "你收藏的作品 · 抖音收藏页，登录后才同步", "收藏还没有内容"],
+];
+const OF_CHIP_Y = 112;
+const OF_CHIP_H = 20;
+/** 顶栏右组：刷新 / 主题 / 插件市场 / 设置 */
+const OF_ICONS: [number, string][] = [
+  [596, "刷新全部平台"],
+  [700, "切换主题"],
+  [720, "插件市场"],
+  [740, "设置"],
+];
+
 /**
- * 02 OneFeed 的成品层：真实界面，平台条可点。
- * 选中的胶囊反色并描边，卡片与结果行跟着换。
+ * 02 OneFeed 的成品层：真实界面。
+ * 平台胶囊 = 文字层不动 + 独立遮罩层扫过去（真实项目 TabRail 的做法）；
+ * 换平台时卡片先退场再逐张登场；顶栏三条通道切换走真实项目的切页过渡。
  */
-function OneFeedLive() {
+function OneFeedLive({ index, tab, onTab }: { index: number; tab: number; onTab: (t: number) => void }) {
   const [sel, setSel] = useState(0);
-  const plat = OF_PLATS[sel] ?? OF_PLATS[0];
+  const [prev, setPrev] = useState(0);
+  const [cards, leavingCards] = useExit(sel, 320);
+  const [page, leavingPage] = useExit(tab, 260);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
+  const shown = leavingCards ?? cards;
+  const plat = OF_PLATS[shown] ?? OF_PLATS[0];
   const summary =
-    sel === 0
+    shown === 0
       ? "库里共 589 条；主要来自 知乎热榜 144 条、B 站 120 条、抖音 110 条"
       : "筛出 " + plat.count + " 条 " + plat.label + " 内容，共 " + plat.count + " 条命中";
-  const body: Live[] = [
-    ...ofChrome(),
-    ...plat.items.slice(0, 3).flatMap((it, i) => ofCard(40 + i * 244, it)),
-  ];
-  const stop = (e: ReactPointerEvent) => e.stopPropagation();
+  const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
+  const pick = (i: number) => {
+    if (i === sel) return;
+    setPrev(sel);
+    setSel(i);
+  };
+
+  /* 遮罩从上一颗胶囊的位置与宽度长到这一颗：位移与宽度都走 transform */
+  const x1 = OF_CHIP_X[sel] ?? 0;
+  const w1 = ofChipW(OF_PLATS[sel] ?? OF_PLATS[0]);
+  const x0 = OF_CHIP_X[prev] ?? x1;
+  const w0 = ofChipW(OF_PLATS[prev] ?? OF_PLATS[0]);
+  const dx = x0 - x1;
+  const dxR = x0 + w0 - (x1 + w1);
+  const sx = (w0 - OF_CHIP_H) / Math.max(1, w1 - OF_CHIP_H);
+  const pill = (cls: string, fill?: string) => (
+    <>
+      <circle className={cls} cx={x1 + OF_CHIP_H / 2} cy={OF_CHIP_Y + OF_CHIP_H / 2} r={OF_CHIP_H / 2} fill={fill} style={{ "--dx": `${dx}px`, "--sx": "1" } as CSSProperties} />
+      <rect className={cls + " of-mask__mid"} x={x1 + OF_CHIP_H / 2 - 0.5} y={OF_CHIP_Y} width={Math.max(1, w1 - OF_CHIP_H + 1)} height={OF_CHIP_H} fill={fill} style={{ "--dx": `${dx}px`, "--sx": String(sx) } as CSSProperties} />
+      <circle className={cls} cx={x1 + w1 - OF_CHIP_H / 2} cy={OF_CHIP_Y + OF_CHIP_H / 2} r={OF_CHIP_H / 2} fill={fill} style={{ "--dx": `${dxR}px`, "--sx": "1" } as CSSProperties} />
+    </>
+  );
+
   return (
     <>
       <g aria-hidden="true">
-        {body.map((s, i) => (
+        {ofChrome().map((s, i) => (
           <LSh key={i} s={s} />
         ))}
-        <text x={40} y={199} fontSize={9} fill={OF.muted} data-of-summary>
-          {summary}
-        </text>
       </g>
-      <g>
-        {OF_PLATS.map((p, i) => {
-          const x = OF_CHIP_X[i] ?? 0;
-          const w = ofChipW(p);
-          const on = i === sel;
+
+      {/* 顶栏：三条内容通道 + 右组按钮（切页时它们不跟着抖） */}
+      <g role="tablist" aria-label="内容视图">
+        {OF_TABS.map((label, i) => {
+          const x = 239 + i * 36;
+          const on = i === tab;
           return (
             <g
-              key={p.id}
-              className="of-chip"
-              data-of={p.id}
-              role="button"
+              key={label}
+              className="of-tab"
+              role="tab"
               tabIndex={0}
-              aria-pressed={on}
-              aria-label={"按平台筛选：" + p.label + "，" + p.count + " 条"}
-              onClick={() => setSel(i)}
+              aria-selected={on}
+              aria-label={label}
+              onClick={() => onTab(i)}
               onKeyDown={(e) => {
+                e.stopPropagation();
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setSel(i);
+                  onTab(i);
                 }
               }}
               onPointerDown={stop}
               onPointerUp={stop}
             >
-              <rect className="of-chip__bg" x={x} y={112} width={w} height={20} rx={10} fill={on ? OF.solid : "none"} />
-              {on ? (
-                <rect className="of-chip__ring" x={x - 1.6} y={110.4} width={w + 3.2} height={23.2} rx={11.6} fill="none" stroke={p.tint || OF.accent} strokeWidth={1.4} />
-              ) : null}
-              {p.tint ? <circle cx={x + 13} cy={122} r={3.5} fill={p.tint} /> : null}
-              <text x={x + (p.tint ? 23 : 11)} y={125.5} fontSize={9.5} fill={on ? OF.solidFg : OF.muted}>
-                {p.label}
+              <rect className={on ? "of-tab__on" : "of-tab__bg"} x={x} y={47} width={36} height={18} rx={9} fill={on ? OF.bg : "none"} />
+              <text x={x + 18} y={60} textAnchor="middle" fontSize={9} fontWeight={on ? 500 : 400} fill={on ? OF.ink : OF.muted}>
+                {label}
               </text>
-              <text x={x + w - 10} y={125.5} textAnchor="end" fontSize={8.5} fill={on ? "#ffffff99" : OF.fade}>
-                {p.count}
-              </text>
-              <rect x={x} y={112} width={w} height={20} rx={10} fill="none" pointerEvents="all" />
+              <rect x={x} y={47} width={36} height={18} rx={9} fill="none" pointerEvents="all" />
             </g>
           );
         })}
+      </g>
+      <g>
+        <rect x={616} y={45} width={70} height={22} rx={11} fill="none" stroke={OF.line} />
+        <circle cx={628} cy={56} r={3} fill={OF.accent} />
+        <text x={637} y={59.5} fontSize={8.5} fill={OF.muted}>
+          589 条
+        </text>
+        {OF_ICONS.map(([cx, label], i) => (
+          <g key={label} className="of-icon" role="button" tabIndex={0} aria-label={label} onClick={stop} onPointerDown={stop} onPointerUp={stop}>
+            <circle className="of-icon__bg" cx={cx} cy={57} r={9} fill="none" />
+            {i === 0 ? (
+              <>
+                <circle cx={cx} cy={57} r={6} fill="none" stroke={OF.fade} strokeWidth={1.3} />
+                <path d={`M${cx + 5.5} 51.5a5.5 5.5 0 1 0 0.7 6.9`} fill="none" stroke={OF.fade} strokeWidth={1.3} />
+              </>
+            ) : i === 1 ? (
+              <path d={`M${cx + 3} 51.5a6 6 0 1 0 0 9a7 7 0 0 1 0-9z`} fill={OF.fade} />
+            ) : i === 2 ? (
+              <>
+                <rect x={cx - 3.5} y={53} width={3.5} height={3.5} rx={1} fill={OF.fade} />
+                <rect x={cx + 1} y={53} width={3.5} height={3.5} rx={1} fill={OF.fade} />
+                <rect x={cx - 3.5} y={57.5} width={3.5} height={3.5} rx={1} fill={OF.fade} />
+                <rect x={cx + 1} y={57.5} width={3.5} height={3.5} rx={1} fill={OF.fade} />
+              </>
+            ) : (
+              <>
+                <circle cx={cx} cy={57} r={6} fill="none" stroke={OF.fade} strokeWidth={1.3} />
+                <circle cx={cx} cy={52.5} r={1.1} fill={OF.fade} />
+                <circle cx={cx} cy={57} r={1.1} fill={OF.fade} />
+                <circle cx={cx} cy={61.5} r={1.1} fill={OF.fade} />
+              </>
+            )}
+            <circle cx={cx} cy={57} r={9} fill="none" pointerEvents="all" />
+          </g>
+        ))}
+      </g>
+
+      {/* 内容区：切页时整屏换，带真实项目的进出场 */}
+      <g key={page} className={mounted.current ? "of-page of-page--in" : "of-page"} data-out={leavingPage !== null ? true : undefined}>
+        {page === 0 ? (
+          <>
+            {/* 一句话筛：真 input，聚焦态由 :focus-within 接管 */}
+            <g className="of-filter">
+              <rect x={40} y={144} width={720} height={34} rx={10} fill={OF.card} stroke={OF.line} />
+              <rect className="of-filter__ring" x={40} y={144} width={720} height={34} rx={10} fill="none" stroke={OF.ink} strokeOpacity={0.25} strokeWidth={1.2} />
+              <circle cx={60} cy={161} r={4} fill="none" stroke={OF.fade} strokeWidth={1.4} />
+              <line x1={63} y1={164} x2={67} y2={168} stroke={OF.fade} strokeWidth={1.4} />
+              <foreignObject x={72} y={147} width={612} height={28}>
+                <input
+                  className="of-input"
+                  placeholder="用一句话筛，比如「只看今天 B 站的 AI」"
+                  aria-label="用一句话筛选"
+                  onClick={stop}
+                  onPointerDown={stop}
+                  onPointerUp={stop}
+                  onKeyDown={stop}
+                />
+              </foreignObject>
+              <rect x={698} y={150} width={54} height={22} rx={8} fill={OF.solid} />
+              <text x={725} y={165} textAnchor="middle" fontSize={9} fontWeight={500} fill={OF.solidFg}>
+                筛选
+              </text>
+            </g>
+            <text x={40} y={199} fontSize={9} fill={OF.muted} data-of-summary>
+              {summary}
+            </text>
+
+            {/* 卡片：换平台时先退场，再逐张登场 */}
+            <g aria-hidden="true">
+              {plat.items.slice(0, 3).map((it, i) => {
+                const x = 40 + i * 244;
+                return (
+                  <g
+                    key={shown + "-" + i}
+                    className="of-card"
+                    data-out={leavingCards !== null ? true : undefined}
+                    style={{ "--j": String(i), "--i": String(2 - i) } as CSSProperties}
+                  >
+                    {ofCard(x, it).map((s, k) => (
+                      <LSh key={k} s={s} />
+                    ))}
+                    <rect className="of-card__ring" x={x} y={214} width={232} height={176} rx={10} fill="none" stroke={OF.ink} strokeOpacity={0.25} strokeWidth={1.2} />
+                    <line className="of-card__shadow" x1={x + 10} y1={391} x2={x + 222} y2={391} stroke={OF.ink} strokeOpacity={0.07} strokeWidth={1.2} />
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* 平台胶囊：文字层永远不动，选中靠下面那层遮罩扫过去 */}
+            <g>
+              {OF_PLATS.map((p, i) => {
+                const x = OF_CHIP_X[i] ?? 0;
+                const w = ofChipW(p);
+                const on = i === sel;
+                return (
+                  <g
+                    key={p.id}
+                    className="of-chip"
+                    data-of={p.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={on}
+                    aria-label={"按平台筛选：" + p.label + "，" + p.count + " 条"}
+                    onClick={() => pick(i)}
+                    onKeyDown={(e) => {
+                      e.stopPropagation();
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        pick(i);
+                      }
+                    }}
+                    onPointerDown={stop}
+                    onPointerUp={stop}
+                  >
+                    <rect className="of-chip__bg" x={x} y={OF_CHIP_Y} width={w} height={OF_CHIP_H} rx={10} fill="none" />
+                    {p.tint ? <circle cx={x + 13} cy={122} r={3.5} fill={p.tint} /> : null}
+                    <text x={x + (p.tint ? 23 : 11)} y={125.5} fontSize={9.5} fill={OF.muted}>
+                      {p.label}
+                    </text>
+                    <text x={x + w - 10} y={125.5} textAnchor="end" fontSize={8.5} fill={OF.fade}>
+                      {p.count}
+                    </text>
+                    <rect className="of-chip__ring" x={x - 1.2} y={OF_CHIP_Y - 1.2} width={w + 2.4} height={OF_CHIP_H + 2.4} rx={11.2} fill="none" stroke={OF.ink} strokeOpacity={0.25} strokeWidth={1.4} />
+                    <rect x={x} y={OF_CHIP_Y} width={w} height={OF_CHIP_H} rx={10} fill="none" pointerEvents="all" />
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* 选中遮罩：黑胶囊滑过去，里面放一份反色副本，clip 跟着胶囊走 */}
+            {prev !== sel ? <rect key={"b" + sel} className="of-bloom" x={x1} y={OF_CHIP_Y} width={w1} height={OF_CHIP_H} rx={10} fill={OF.solid} /> : null}
+            <clipPath key={"c" + sel} id={`of-mask-clip-${index}`}>
+              {pill("of-mask__p")}
+            </clipPath>
+            <g key={"m" + sel} aria-hidden="true">
+              {pill("of-mask__p", OF.solid)}
+            </g>
+            <g clipPath={`url(#of-mask-clip-${index})`} aria-hidden="true">
+              {OF_PLATS.map((p, i) => {
+                const x = OF_CHIP_X[i] ?? 0;
+                const w = ofChipW(p);
+                return (
+                  <g key={p.id}>
+                    {p.tint ? <circle cx={x + 13} cy={122} r={3.5} fill={p.tint} /> : null}
+                    <text x={x + (p.tint ? 23 : 11)} y={125.5} fontSize={9.5} fill={OF.solidFg}>
+                      {p.label}
+                    </text>
+                    <text x={x + w - 10} y={125.5} textAnchor="end" fontSize={8.5} fill="#ffffff99">
+                      {p.count}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          </>
+        ) : (
+          <g aria-hidden="true">
+            <text x={40} y={112} fontSize={12} fontWeight={600} fill={OF.ink}>
+              {OF_EMPTY[page - 1]?.[0]}
+            </text>
+            <text x={40} y={128} fontSize={9} fill={OF.muted}>
+              {OF_EMPTY[page - 1]?.[1]}
+            </text>
+            <rect x={40} y={150} width={720} height={240} rx={12} fill={OF.card} stroke={OF.line} />
+            <circle cx={400} cy={246} r={16} fill="none" stroke={OF.fade} strokeWidth={1.4} />
+            <text x={400} y={288} textAnchor="middle" fontSize={11} fontWeight={500} fill={OF.ink}>
+              {OF_EMPTY[page - 1]?.[2]}
+            </text>
+          </g>
+        )}
       </g>
     </>
   );
@@ -690,27 +877,27 @@ const dshLive = (): Live[] => {
     lt(760, 48, "5 个开源插件 · MIT", DSHP.fade, 9, 400, "end", "m"),
     lt(760, 72, "harness 0.1.0-rc.8", DSHP.accent, 9, 400, "end", "m"),
     ll(40, 86, 760, 86, DSHP.line, 1),
+    // 连线：核心右缘 → 竖向母线 → 每张卡左缘，全程在卡片之外
+    ll(DSH_CORE.x + DSH_CORE.w, 255, DSH_BUS_X, 255, DSHP.line, 1),
+    ll(DSH_BUS_X, dshCY(0), DSH_BUS_X, dshCY(4), DSHP.line, 1),
+    ...[0, 1, 2, 3, 4].map((i): Live => ll(DSH_BUS_X, dshCY(i), DSH_CARD.x, dshCY(i), DSHP.line, 1)),
+    // 核心
+    lr(DSH_CORE.x, DSH_CORE.y, DSH_CORE.w, DSH_CORE.h, 12, DSHP.card, DSHP.line),
+    lr(DSH_CORE.x + 18, DSH_CORE.y + 18, 22, 22, 5, DSHP.accent),
+    lt(DSH_CORE.x + 50, DSH_CORE.y + 35, "DSH", DSHP.ink, 15, 600),
+    lt(DSH_CORE.x + 18, DSH_CORE.y + 56, "harness core", DSHP.fade, 8.5, 400, undefined, "m"),
+    lr(DSH_CORE.x + 18, DSH_CORE.y + 62, 78, 15, 7, "#4c8dff26"),
+    lt(DSH_CORE.x + 27, DSH_CORE.y + 73, "0.1.0-rc.8", DSHP.accent, 8.5, 500, undefined, "m"),
   ];
-  // 核心
-  out.push(
-    lr(320, 216, 160, 88, 12, DSHP.card, DSHP.line),
-    lr(338, 232, 22, 22, 5, DSHP.accent),
-    lt(370, 249, "DSH", DSHP.ink, 14, 600),
-    lt(338, 272, "harness core", DSHP.fade, 8.5, 400, undefined, "m"),
-    lr(338, 280, 78, 15, 7, "#4c8dff26"),
-    lt(347, 291, "0.1.0-rc.8", DSHP.accent, 8.5, 500, undefined, "m"),
-  );
-  // 连线 + 插件卡
-  DSH_POS.forEach((p, i) => {
-    const [name, ver, desc, repo] = DSH_PLUGINS[i] ?? ["", "", "", ""];
-    out.push(ll(400, 260, p.x, p.y, DSHP.line, 1));
+  DSH_PLUGINS.forEach(([name, ver, desc, repo], i) => {
+    const y = dshCardY(i);
     out.push(
-      lr(p.x - 88, p.y - 29, 176, 58, 10, DSHP.card, DSHP.line),
-      lt(p.x - 76, p.y - 12, name, DSHP.ink, 9.5, 500, undefined, "m"),
-      lr(p.x + 48, p.y - 24, 34, 14, 7, "#4c8dff26"),
-      lt(p.x + 54, p.y - 13, ver, DSHP.accent, 8, 500, undefined, "m"),
-      lt(p.x - 76, p.y + 4, desc, DSHP.muted, 8.5),
-      lt(p.x - 76, p.y + 22, repo, DSHP.fade, 7.5, 400, undefined, "m"),
+      lr(DSH_CARD.x, y, DSH_CARD.w, DSH_CARD.h, 10, DSHP.card, DSHP.line),
+      lt(DSH_CARD.x + 16, y + 21, name, DSHP.ink, 10.5, 500, undefined, "m"),
+      lr(DSH_CARD.x + DSH_CARD.w - 62, y + 10, 46, 15, 7.5, "#4c8dff26"),
+      lt(DSH_CARD.x + DSH_CARD.w - 39, y + 21, ver, DSHP.accent, 8.5, 500, "middle", "m"),
+      lt(DSH_CARD.x + 16, y + 37, desc, DSHP.muted, 9),
+      lt(DSH_CARD.x + 16, y + 50, repo, DSHP.fade, 8, 400, undefined, "m"),
     );
   });
   return out;
@@ -728,14 +915,41 @@ const GLYPHS = "01<>/_#*+=-xyz";
 /** 乱码要在首帧就接管，别先闪一下完整命令（服务端没有 layout effect） */
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/** 命令条：换插件时乱码解码，点一下复制 */
-function DshCommand({ step }: { step: number }) {
+/** 换内容时先让旧的一屏退场，再让新的进场（真实项目 pageVariants / 刷新演出的同款时序） */
+function useExit<T>(value: T, ms: number) {
+  const [shown, setShown] = useState(value);
+  const [leaving, setLeaving] = useState<T | null>(null);
+  useEffect(() => {
+    if (value === shown) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return;
+    }
+    setLeaving(shown);
+    const t = window.setTimeout(() => {
+      setLeaving(null);
+      setShown(value);
+    }, ms);
+    return () => window.clearTimeout(t);
+  }, [value, shown, ms]);
+  return [shown, leaving] as const;
+}
+
+/** 命令条：换插件时乱码解码，点一下复制；成品层不在视口里时直接落字，不跑 rAF */
+function DshCommand({ step, off }: { step: number; off: boolean }) {
   const cmd = DSH_CMDS[step] ?? DSH_CMDS[0];
   const ref = useRef<SVGTextElement>(null);
+  const done = useRef("");
   const [note, setNote] = useState("复制");
   useIso(() => {
     const el = ref.current;
     if (!el) return;
+    if (off || done.current === cmd) {
+      el.textContent = cmd;
+      done.current = cmd;
+      return;
+    }
+    done.current = cmd;
     const t0 = performance.now();
     let raf = 0;
     const tick = () => {
@@ -749,7 +963,7 @@ function DshCommand({ step }: { step: number }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [cmd]);
+  }, [cmd, off]);
   const copy = async () => {
     let ok = false;
     try {
@@ -781,7 +995,7 @@ function DshCommand({ step }: { step: number }) {
         {cmd}
       </text>
       <g
-        className="of-chip"
+        className="of-copy"
         data-dsh-copy
         role="button"
         tabIndex={0}
@@ -796,7 +1010,7 @@ function DshCommand({ step }: { step: number }) {
         onPointerDown={stop}
         onPointerUp={stop}
       >
-        <rect x={694} y={429} width={58} height={24} rx={12} fill="none" stroke={DSHP.line} pointerEvents="all" />
+        <rect className="of-copy__bg" x={694} y={429} width={58} height={24} rx={12} fill="none" stroke={DSHP.line} pointerEvents="all" />
         <text x={723} y={445} textAnchor="middle" fontSize={9} fill={note === "复制" ? DSHP.muted : DSHP.accent} data-dsh-copy-note>
           {note}
         </text>
@@ -881,12 +1095,23 @@ function LSh({ s }: { s: Live }) {
 export function WorkArt({ spec, index, step }: { spec: ArtSpec; index: number; step: number }) {
   const { plot, build, live, focus, grad, fg, railBg, railFg } = SCENES[spec.variant]();
   const n = focus.length;
-  /* OneFeed 的成品层要能被点（平台切换），所以这一幅不能整体对读屏隐藏 */
+  /* OneFeed 的成品层要能被点（平台胶囊 / 顶栏标签），所以这一幅不能整体对读屏隐藏 */
   const isOF = spec.variant === "onefeed";
   const isDSH = spec.variant === "dsh";
+  /* 成品层不在视口里时停掉动画与定时器，别拖慢首屏 */
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [off, setOff] = useState(true);
+  const [ofTab, setOfTab] = useState(0);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOff(!e.isIntersecting), { threshold: 0.01 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden={isOF ? undefined : "true"}>
+    <svg ref={svgRef} viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden={isOF ? undefined : "true"}>
       <defs>
         <pattern id={`wsg-${index}`} width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0H0V20" fill="none" stroke="currentColor" strokeOpacity=".09" />
@@ -916,28 +1141,31 @@ export function WorkArt({ spec, index, step }: { spec: ArtSpec; index: number; s
       </g>
 
       {/* ── live：上线层（该项目真实设计，不是蓝图填实） ── */}
-      <g className="live" data-live>
+      <g className="live" data-live data-off={off ? true : undefined}>
         <clipPath id={`ws-live-${index}`}>
           <rect width="800" height="500" data-live-clip />
         </clipPath>
         <g clipPath={`url(#ws-live-${index})`}>
           {isOF ? (
-            <OneFeedLive />
+            <OneFeedLive index={index} tab={ofTab} onTab={setOfTab} />
           ) : (
             live.map((s, i) => (
               <LSh key={`l${i}`} s={s} />
             ))
           )}
-          <g aria-hidden="true">
-            {focus.map((fs, i) => (
-              <g key={`f${i}`} className="live-state" data-on={i === step ? true : undefined}>
-                {fs.map((s, j) => (
-                  <LSh key={`j${j}`} s={s} />
-                ))}
-              </g>
-            ))}
-          </g>
-          {isDSH ? <DshCommand step={step} /> : null}
+          {/* OneFeed 切到关注 / 收藏时，逐态高亮框画的是信息流那一屏，得跟着收起来 */}
+          {!isOF || ofTab === 0 ? (
+            <g aria-hidden="true">
+              {focus.map((fs, i) => (
+                <g key={`f${i}`} className="live-state" data-on={i === step ? true : undefined}>
+                  {fs.map((s, j) => (
+                    <LSh key={`j${j}`} s={s} />
+                  ))}
+                </g>
+              ))}
+            </g>
+          ) : null}
+          {isDSH ? <DshCommand step={step} off={off} /> : null}
           <g aria-hidden="true">
             <rect x="40" y="486" width="110" height="2" fill={railBg} />
             <rect x="40" y="486" width={(110 * (step + 1)) / n} height="2" fill={railFg} />

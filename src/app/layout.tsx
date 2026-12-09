@@ -9,6 +9,18 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const DESCRIPTION =
   "把复杂技术拆成能跑的方案：AI 应用工程、团队基建、开源工具与深度写作。";
 
+// 只写页面上已公开、能核实的信息：姓名、站点、GitHub、公开邮箱。不含院校信息。
+const PERSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "冯周杰",
+  alternateName: "人民公仆 / Publieople",
+  url: "https://www.for-people.cn/",
+  email: "mailto:z2631792752@gmail.com",
+  jobTitle: "AI 应用工程 · 技术负责人",
+  sameAs: ["https://github.com/publieople", "https://blog.for-people.cn/"],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.for-people.cn"),
   title: "人民公仆 | 为人民服务",
@@ -24,6 +36,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "人民公仆 / Publieople", url: "https://www.for-people.cn" }],
   alternates: { canonical: "https://www.for-people.cn/" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: "人民公仆 | 为人民服务",
     description: DESCRIPTION,
@@ -62,6 +81,10 @@ export default function RootLayout({
     >
       <head>
         <ThemeScript />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
+        />
       </head>
       <body className="frame">{children}</body>
     </html>

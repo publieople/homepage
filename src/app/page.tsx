@@ -2,7 +2,7 @@ import { Preloader } from "@/components/preloader";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Manifesto } from "@/components/manifesto";
-import { Work } from "@/components/work";
+import { WorkLazy as Work } from "@/components/work-lazy";
 import { Capabilities } from "@/components/capabilities";
 import { About } from "@/components/about";
 import { Blog } from "@/components/blog";

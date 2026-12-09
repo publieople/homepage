@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "predev": "node scripts/sync-blog.mjs",
+    "prebuild": "node scripts/sync-blog.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

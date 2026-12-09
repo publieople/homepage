@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 export type ArtSpec = {
   label: string;
@@ -725,13 +725,15 @@ const DSH_CMDS = [
   "dsh plugin --profile web add github:publieople/dsh-autostart",
 ];
 const GLYPHS = "01<>/_#*+=-xyz";
+/** 乱码要在首帧就接管，别先闪一下完整命令（服务端没有 layout effect） */
+const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** 命令条：换插件时乱码解码，点一下复制 */
 function DshCommand({ step }: { step: number }) {
   const cmd = DSH_CMDS[step] ?? DSH_CMDS[0];
   const ref = useRef<SVGTextElement>(null);
   const [note, setNote] = useState("复制");
-  useEffect(() => {
+  useIso(() => {
     const el = ref.current;
     if (!el) return;
     const t0 = performance.now();
@@ -775,7 +777,9 @@ function DshCommand({ step }: { step: number }) {
     <g>
       <rect x={40} y={420} width={720} height={42} rx={10} fill="#171a21" stroke={DSHP.line} />
       <text x={56} y={446} fontSize={9} fill={DSHP.fade} className="lv-m">$</text>
-      <text ref={ref} x={68} y={446} fontSize={8.4} fill={DSHP.accent} className="lv-m" data-dsh-cmd />
+      <text ref={ref} x={68} y={446} fontSize={8.4} fill={DSHP.accent} className="lv-m" data-dsh-cmd>
+        {cmd}
+      </text>
       <g
         className="of-chip"
         data-dsh-copy

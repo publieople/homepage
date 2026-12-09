@@ -7,7 +7,7 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const DESCRIPTION =
-  "把复杂技术拆成能跑的方案：AI 应用工程、团队基建、开源工具与通识写作。";
+  "把复杂技术拆成能跑的方案：AI 应用工程、团队基建、开源工具与深度写作。";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.for-people.cn"),

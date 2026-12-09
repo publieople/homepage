@@ -470,9 +470,12 @@ html.lenis,html.lenis body{height:auto}
 .ws__art{aspect-ratio:8/5;background:var(--bg-raised);color:var(--ink);border:0;border-radius:4px;position:relative;overflow:hidden}
 .ws__art svg{width:100%;height:100%;position:absolute;inset:0}
 .ws__art{cursor:pointer}
-.ws__art[data-view="plan"] .live{display:none}
-.ws__hint{position:absolute;left:.8rem;bottom:.65rem;opacity:0;transition:opacity var(--dur-1) var(--ease-out);pointer-events:none;z-index:2}
-.ws__art:hover .ws__hint{opacity:.85}
+.ws__hint{margin-top:.9rem;opacity:.8}
+/* 成品层里可点的件（平台胶囊 / 复制按钮） */
+.of-chip{cursor:pointer}
+.of-chip:not([aria-pressed=true]):hover .of-chip__bg{fill:#f1ebdf}
+.of-chip:focus{outline:none}
+.of-chip:focus-visible .of-chip__bg{stroke:#b45309;stroke-width:1.5}
 .ws__state{margin-top:.75rem;color:var(--accent-text)}
 .ws__chips{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin-top:1rem}
 .ws__chips a{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.02em;color:var(--muted);border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:color var(--dur-1),border-color var(--dur-1)}

@@ -18,6 +18,8 @@ export type Cap = {
   name: string;
   desc: string;
   ev: string[];
+  /** 外链：不填就链到联系区 */
+  href?: string;
 };
 
 export type Post = {
@@ -78,15 +80,17 @@ export const WORK: Work[] = [
 export const CAPS: Cap[] = [
   {
     ch: "人",
-    name: "写作与通识",
-    desc: "把复杂的事讲成人能看懂的样子——每两周一篇深度文章，一个持续更新的通识企划。",
-    ev: ["27 篇", "每两周一篇", "通识企划"],
+    name: "写作与博客",
+    desc: "把复杂的事讲成人能看懂的样子——每两周一篇深度文章，一个持续更新的博客。",
+    ev: ["27 篇", "每两周一篇", "长期更新"],
+    href: "https://blog.for-people.cn/",
   },
   {
     ch: "民",
     name: "开源与工具",
     desc: "让好用的东西被更多人用上——插件、术语表、文档站，和能直接装的 Skills。",
     ev: ["5 个 DSH 插件", "44 个设计标本", "53 个自有仓库"],
+    href: "https://github.com/publieople",
   },
   {
     ch: "公",

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+
 export type ArtSpec = {
   label: string;
   title: string;
@@ -81,8 +83,8 @@ const ellipseD = (cx: number, cy: number, rx: number, ry: number) =>
 const lr = (x: number, y: number, w: number, h: number, rx = 0, f?: string, s?: string, sw?: number, op?: number): Live => ({
   t: "r", x, y, w, h, rx, f, s, sw, op,
 });
-const lt = (x: number, y: number, v: string, f: string, fs: number, fw = 400, a?: "middle" | "end", ff: "s" | "m" | "d" = "s", ls = 0): Live => ({
-  t: "t", x, y, v, f, fs, fw, a, ff, ls,
+const lt = (x: number, y: number, v: string, f: string, fs: number, fw = 400, a?: "middle" | "end", ff: "s" | "m" | "d" = "s", ls = 0, op?: number): Live => ({
+  t: "t", x, y, v, f, fs, fw, a, ff, ls, op,
 });
 const ll = (x1: number, y1: number, x2: number, y2: number, s: string, sw = 1, d?: string, op?: number): Live => ({
   t: "l", x1, y1, x2, y2, s, sw, d, op,
@@ -194,15 +196,18 @@ const onefeed = (): Scene => ({
     ),
     ...[0, 1, 2].map((c): Shape => dash(220 + c * 180, 428, 168, 24, 6)),
   ],
-  live: onefeedLive(),
-  grad: [{ id: "of-cover", x2: "0.4", y2: "1", stops: [["0", "#c79a6b"], ["0.6", "#9a6a41"], ["1", "#6b4526"]] }],
+  live: [],
+  grad: [
+    { id: "of-cover", x2: "0.4", y2: "1", stops: [["0", "#ded4c0"], ["0.6", "#c8bda6"], ["1", "#ada08a"]] },
+    { id: "of-fade", x2: "1", y2: "1", stops: [["0", "#ffffffcc"], ["0.55", "#ffffff5c"], ["1", "#ffffff00"]] },
+  ],
   fg: OF.fade,
   railBg: OF.line,
   railFg: OF.accent,
   focus: [
-    [lr(40, 110, 620, 22, 11, "none", "#b45309", 1.6)],
-    [lr(40, 214, 232, 176, 10, "none", "#b45309", 1.6)],
-    [lr(40, 404, 720, 44, 12, "none", "#b45309", 1.6)],
+    [lr(38, 106, OF_RAIL_W + 4, 32, 16, "none", "#b45309", 1.6)],
+    [lr(38, 142, 724, 38, 12, "none", "#b45309", 1.6)],
+    [lr(38, 402, 724, 48, 14, "none", "#b45309", 1.6)],
   ],
 });
 
@@ -315,101 +320,355 @@ const museumLive = (): Live[] => [
   lt(760, 464, "浏览全部 44 件 →", DM.accent, 10, 500, "end"),
 ];
 
-/* 02 OneFeed：按 web/src/theme.css 与 design/app-feed.png 的真实设计 */
+/* ── 02 OneFeed：真实界面（条目取自仓库 fixtures，计数取自线上界面） ── */
 const OF = {
   bg: "#fdfbf7", card: "#fffefb", wash: "#f4efe4", ink: "#1a1a1a",
   muted: "#57534b", fade: "#8b8578", line: "#e6e0d4", solid: "#1c1c1c",
   solidFg: "#ffffff", accent: "#b45309",
 };
-const OF_PLATS: [string, string, string][] = [
-  ["B 站", "120", "#00A1D6"], ["小红书", "86", "#FF2442"], ["抖音", "110", "#FE2C55"],
-  ["掘金", "23", "#1E80FF"], ["V2EX", "50", "#778087"], ["知乎", "56", "#0084FF"],
-  ["知乎热榜", "144", "#0084FF"],
+/** 真实条目的类型标签 */
+const OF_KIND: Record<string, string> = {
+  video: "视频", images: "图文", article: "文章", short: "动态", list: "榜单",
+};
+type OFItem = {
+  /** 所属平台 id */
+  p: string;
+  /** 标题 */
+  t: string;
+  /** 类型 */
+  k: string;
+  /** 相对时间（没发布时间就没有这一栏） */
+  w?: string;
+  /** 点赞 */
+  l?: number;
+  /** 时长 */
+  d?: string;
+  /** 摘要 / 动态正文 / 榜单文案 */
+  x?: string;
+  /** 榜单名次 */
+  r?: string;
+};
+type OFPlat = {
+  id: string;
+  label: string;
+  count: number;
+  /** 平台色 */
+  tint: string;
+  /** 来源站点 */
+  host: string;
+  items: OFItem[];
+};
+
+const OF_PLATS: OFPlat[] = [
+  {
+    id: "all", label: "全部", count: 589, tint: "", host: "",
+    items: [
+      { p: "bilibili", t: "英伟达新MV《N.V.D.A.》震撼首发", k: "video", w: "1 天前", l: 49461, d: "3:48" },
+      { p: "zhihu", t: "黎曼猜想数学证明长达 25 万页是什么概念？人类还有可能完整读懂吗？", k: "article", w: "3 天前", l: 153, x: "先别管人类能不能读懂了，B站的博士后老哥，1天的时间，从震惊，到绝望，到开始回顾人生了。" },
+      { p: "zhihu-hot", t: "如何看待 Anthropic 价格跌破发行价？", k: "list", r: "12", x: "当地时间 11 月 24 日，Anthropic 盘前价格跌破发行价，报 82.303 美元 / 股，盘前跌超 6%。" },
+    ],
+  },
+  {
+    id: "bilibili", label: "B 站", count: 120, tint: "#00A1D6", host: "bilibili.com",
+    items: [
+      { p: "bilibili", t: "找个文件能有多难？我错怪了文件管理器", k: "video", w: "15 小时前", l: 1520, d: "5:20" },
+      { p: "bilibili", t: "微软和安卓的新安全机制，正在逼死折腾党与个人开发者", k: "video", w: "18 小时前", l: 737, d: "6:36", x: "以后装第三方软件难了" },
+      { p: "bilibili", t: "【闪客】什么是黎曼猜想？为什么没有任何人能看懂的证明", k: "video", w: "1 天前", l: 872, d: "14:28" },
+    ],
+  },
+  {
+    id: "xiaohongshu", label: "小红书", count: 86, tint: "#FF2442", host: "xiaohongshu.com",
+    items: [
+      { p: "xiaohongshu", t: "公司没 WiFi，干脆自己写个工具！", k: "images", l: 27 },
+      { p: "xiaohongshu", t: "LazygitGo 开发了一款极速Git客户端", k: "images", l: 8 },
+      { p: "xiaohongshu", t: "不想天天报作息，我让AI自己看手表", k: "images", l: 55 },
+    ],
+  },
+  {
+    id: "douyin", label: "抖音", count: 110, tint: "#FE2C55", host: "douyin.com",
+    items: [
+      { p: "douyin", t: "淡定宝宝——小想想四月日第一次理头发，淡定应付！！！", k: "video", w: "13 小时前", l: 21, d: "1:34", x: "#人类幼崽 #人类幼崽成长记 #萌娃日常记录 #宝宝成长记" },
+      { p: "douyin", t: "中国队加油！恭喜百城队伍旗开得胜 #2026CFS", k: "video", w: "14 小时前", l: 11, d: "0:42", x: "#2026CFS世界总决赛 #龙腾新阵枪定江城 #CFS2026电竞嘉年华" },
+      { p: "douyin", t: "韩国美食推荐 今天点一家在韩国开了50年的白切肉～", k: "video", w: "16 小时前", l: 9315, d: "2:46", x: "#抖音美食推荐官 #韩国美食 #今天吃什么 #一起吃饭吧" },
+    ],
+  },
+  {
+    id: "juejin", label: "掘金", count: 23, tint: "#1E80FF", host: "juejin.cn",
+    items: [
+      { p: "juejin", t: "刚刚，GLM-5.4 正式发布，实测来了：看图用 Blender 建凉亭", k: "article", w: "1 天前", l: 12, x: "等了好久好久，GLM-5.4 这波真的来了！翻了下更新记录，GLM-5.3 是 8 月 19 日上线的，算下来已经三个多月了。" },
+      { p: "juejin", t: "AI Agent 子智能体协作实战：怎样用好 Subagent 分工与省 Token", k: "article", w: "10 天前", l: 0, x: "从主从团队分工视角讲透什么是子 Agent、哪些任务适合拆给子 Agent，三层配置与四类角色分工，以及跨厂商 CLI 调用实战。" },
+      { p: "juejin", t: "Three.js 医院三维大屏实战：Codex + Blender MCP + React", k: "article", w: "28 天前", l: 46, x: "800 行代码、18 万面模型，我用 Codex 做完一个能进楼层的医院三维大屏。聊聊 AI 写前端的边界：哪些活全交出去，哪些一条都不能交。" },
+    ],
+  },
+  {
+    id: "v2ex", label: "V2EX", count: 50, tint: "#778087", host: "v2ex.com",
+    items: [
+      { p: "v2ex", t: "都说前端完了，但是招个人也太难了", k: "short", w: "2 小时前", x: "按理说现在这环境人好招了，但是一周能看的也没几个简历，是因为年底了吗？最近更少了。西安，3 年以上，vue 技术栈，有思路想法，有责任心，自研项目。" },
+      { p: "v2ex", t: "Claude Code 最佳控制面", k: "short", w: "21 小时前", x: "我们在短时间内获得了 5k 用户，它比目前任何第三方 UI 都更加流畅丝滑，每一个 token 输出都做了精致的 UI 适配，体积仅 20MB 左右。" },
+      { p: "v2ex", t: "有多少人通过 AI 赚到工作以外额外的钱了？", k: "short", w: "21 小时前", x: "大家每天都在讨论 AI 这样用那样用，很好奇各位大佬，有多少人用 AI 赚到自己工作以外其他的钱了，还是只是用来给老板来降本增效的呀。" },
+    ],
+  },
+  {
+    id: "zhihu", label: "知乎", count: 56, tint: "#0084FF", host: "zhihu.com",
+    items: [
+      { p: "zhihu", t: "刚刚，阿里版 Codex 上线了匿名模型 HungerG，无限 Token！", k: "article", w: "18 小时前", l: 16, x: "我去，有点猛啊，兄弟们。昨晚 12 点，Qoder 放出了一个匿名模型 HungerG，个人用户只要打开 Qoder CN，选上就能免费用，不需要开会员！" },
+      { p: "zhihu", t: "如何成为一个AI Agent 工程师？", k: "article", w: "18 小时前", l: 3, x: "如果只是给单一业务写一个垂直 Agent 应用，其实根本不需要复杂的架构。几百行代码把鉴权、Prompt 拼接、大模型流式调用和工具函数塞进同一个 Web 服务里，最快半天就能跑起来。" },
+      { p: "zhihu", t: "20 个 Agent 同时开工，这个开源项目有点猛！", k: "article", w: "1 天前", l: 9, x: "App 做出来了，测试也挺让人头疼，自己手机上没问题，换一台可能就有问题。上线前来回测了好几轮，每个页面都点过了。" },
+    ],
+  },
+  {
+    id: "zhihu-hot", label: "知乎热榜", count: 144, tint: "#0084FF", host: "zhihu.com",
+    items: [
+      { p: "zhihu-hot", t: "AI 短剧《丑狐》爆火后引发大量讨论，它能戳中观众的核心原因是什么？", k: "list", r: "07", x: "继《持械入宋》之后，又一部 AI 短剧《丑狐》爆火出圈。该剧改编自《聊斋志异》，共 8 集，总时长不到 50 分钟，由创作者一人完成全流程。" },
+      { p: "zhihu-hot", t: "如何看待黑客放出《GTA 6》Xbox 版核心文件后，民间靠 AI 不到 24 小时就搬上 PC？", k: "list", r: "11", x: "11 月 23 日晚，黑客组织 CyberLeek 放出了泄露版 Xbox《GTA 6》的主可执行文件。随后民间开源社区借助 AI 工具展开高强度逆向。" },
+      { p: "zhihu-hot", t: "如何看待 Anthropic 价格跌破发行价？", k: "list", r: "12", x: "当地时间 11 月 24 日，Anthropic 盘前价格跌破发行价，报 82.303 美元 / 股，盘前跌超 6%。" },
+    ],
+  },
 ];
-const onefeedLive = (): Live[] => {
-  const out: Live[] = [
-    lr(0, 0, 800, 500, 0, OF.bg),
-    // 顶栏
-    lr(40, 48, 18, 18, 5, "#141619"),
-    lc(49, 57, 5, "none", "#ffffff", 2.4),
-    lt(66, 62, "OneFeed", OF.ink, 14, 600),
-    lt(132, 61, "FEED · 7 SOURCES", OF.fade, 8.5, 400, undefined, "m", 1),
-    lt(556, 61, "589 条 · 最近采集 19:51", OF.fade, 9, 400, undefined, "m"),
-    lc(700, 57, 6, "none", OF.fade, 1.4),
-    lc(730, 57, 6, "none", OF.fade, 1.4),
-    lc(758, 57, 6, "none", OF.fade, 1.4),
-    ll(40, 80, 760, 80, OF.line, 1),
-    // 时间维度
-    lt(40, 97, "全部内容", OF.ink, 11, 600),
-    lt(98, 97, "全部", OF.muted, 11),
-    lt(134, 97, "今天", OF.muted, 11),
-    lr(166, 82, 68, 22, 11, OF.solid),
-    lt(180, 97, "按新鲜度", OF.solidFg, 10, 500),
-    lt(246, 97, "按热度", OF.muted, 10),
-    // 平台筛选
-    lr(40, 110, 64, 22, 11, OF.solid),
-    lt(52, 125, "全部 589", OF.solidFg, 9.5, 500),
-    ...OF_PLATS.flatMap(([name, n, tint], i): Live[] => {
-      const x = 112 + i * 76;
-      const w = name.length > 3 ? 92 : 72;
-      return [
-        lr(x, 110, w, 22, 11, "none", OF.line),
-        lc(x + 13, 121, 3, tint),
-        lt(x + 22, 125, name + " " + n, OF.ink, 9.5),
-      ];
-    }),
-    // 一句话筛
-    lr(40, 144, 720, 38, 10, OF.card, OF.line),
-    lc(62, 163, 5, "none", OF.fade, 1.5),
-    lt(76, 167, "用一句话筛，比如「只看今天 B 站的 AI」", OF.fade, 10.5),
-    lr(686, 150, 66, 26, 13, OF.solid),
-    lt(706, 167, "筛选", OF.solidFg, 10, 500),
-    lt(40, 198, "库里共 589 条；主要来自 知乎热榜 144 条、B 站 120 条、抖音 110 条；同一件事最多有 4 个平台在讲：为什么现在的中小学课开始卷秋假？", OF.muted, 9.5),
-  ];
-  // 三张卡（真实卡片内容）
-  out.push(
-    lr(40, 214, 232, 176, 10, OF.card, OF.line),
-    lr(54, 228, 42, 16, 8, "#778087"),
-    lt(62, 239, "V2EX", "#ffffff", 8.5, 500),
-    lt(104, 239, "动态", OF.fade, 8.5),
-    lt(54, 266, "iOS 原生多论坛客户端：V2EX / NGA", OF.ink, 10.5, 600),
-    lt(54, 281, "/ Linux .do / Chiphell / 4D4Y 一个 App", OF.ink, 10.5, 600),
-    lt(54, 304, "平时同时逛好几个论坛，来回切有点烦。", OF.muted, 9.5),
-    lt(54, 318, "之前一直用论坛助手，支持的论坛多。", OF.muted, 9.5),
-    lt(54, 344, "V2EX", OF.fade, 9),
-    lt(258, 344, "9 小时前", OF.fade, 9, 400, "end"),
-    // 视频卡：封面 + 播放键 + 时长
-    lr(284, 214, 232, 176, 10, OF.card, OF.line),
-    lr(298, 228, 204, 104, 8, "url(#of-cover)"),
-    lc(400, 280, 16, "#ffffff26"),
-    lp("M396 274 L406 280 L396 286 Z", "#ffffff"),
-    lr(462, 312, 32, 16, 4, "#00000073"),
-    lt(468, 324, "8:42", "#ffffff", 8.5, 400, undefined, "m"),
-    lt(298, 350, "母狮拒绝自己的白化幼崽，雄狮接下来的举动", OF.ink, 10.5, 600),
-    lt(298, 364, "令人意外 #狮子 #万物皆有灵性", OF.fade, 9),
-    lt(298, 380, "一齐说动物 · 5 小时前 · ♡ 287", OF.fade, 8.5),
-    // 引用卡
-    lr(528, 214, 232, 176, 10, OF.card, OF.line),
-    lt(542, 242, "睡前安排了一整晚的 agent 全自动任务，", OF.ink, 10.5, 600),
-    lt(542, 257, "一觉醒来被 Windows 自动更新重新启杀了", OF.ink, 10.5, 600),
-    ll(542, 272, 542, 320, OF.line, 1),
-    lt(552, 288, "期待在醒来时看到项目做好上线发布的页面，", OF.muted, 9.5),
-    lt(552, 302, "结果被 Windows 登录页面迎接。", OF.muted, 9.5),
-    lt(542, 344, "V2EX", OF.fade, 9),
-    lt(746, 344, "12 小时前", OF.fade, 9, 400, "end"),
-    // AI 唤起器
-    lr(40, 404, 720, 44, 12, OF.card, OF.line),
-    lc(64, 426, 10, "#141619"),
-    lc(64, 426, 4, "none", "#ffffff", 1.6),
-    lt(86, 430, "问 OneFeed：帮我把今天 B 站和知乎的 AI 内容挑出来", OF.fade, 10.5),
-    lt(644, 430, "刷一刷", OF.fade, 9, 400, undefined, "m"),
-    lc(734, 426, 15, OF.solid),
-    ll(734, 426, 734, 420, "#ffffff", 1.6),
-    ll(729, 425, 734, 420, "#ffffff", 1.6),
-    ll(739, 425, 734, 420, "#ffffff", 1.6),
-  );
+const OF_BY_ID: Record<string, OFPlat> = {};
+for (const p of OF_PLATS) OF_BY_ID[p.id] = p;
+/** 胶囊宽度：左边距 + 平台点 + 文字 + 计数 + 右边距 */
+const ofChipW = (p: OFPlat) => {
+  const lw = [...p.label].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 9.6 : 5.6), 0);
+  return Math.round(12 + (p.tint ? 13 : 0) + lw + 6 + String(p.count).length * 5.2 + 10);
+};
+const OF_CHIP_X: number[] = [];
+{
+  let acc = 46;
+  for (const p of OF_PLATS) {
+    OF_CHIP_X.push(acc);
+    acc += ofChipW(p) + 4;
+  }
+}
+const OF_RAIL_W = OF_CHIP_X[OF_CHIP_X.length - 1] + ofChipW(OF_PLATS[OF_PLATS.length - 1]) + 6 - 40;
+
+/** SVG 没有自动换行：按字宽把一段文字切成若干行，超出用省略号收尾 */
+const ofWrap = (s: string, max: number, fs: number, maxLines = 2): string[] => {
+  const cw = (c: string) => (c.charCodeAt(0) > 255 ? fs : fs * 0.56);
+  const w = (t: string) => [...t].reduce((n, c) => n + cw(c), 0);
+  const isLatin = (c: string) => /[A-Za-z0-9._#+-]/.test(c);
+  const isClose = (c: string) => /[，。、；：！？,.;:!?）】》」』]/.test(c);
+  const lines: string[] = [];
+  let rest = s;
+  while (lines.length < maxLines && rest) {
+    let acc = "";
+    let i = 0;
+    for (; i < rest.length; i++) {
+      const ch = rest[i];
+      if (w(acc + ch) <= max) {
+        acc += ch;
+        continue;
+      }
+      // 收尾标点不落行首：跟上上一行
+      if (isClose(ch)) {
+        acc += ch;
+        i++;
+      } else if (isLatin(ch) && acc && isLatin(acc[acc.length - 1])) {
+        // 拉丁词不拆开：整个词挪到下一行
+        let k = acc.length - 1;
+        while (k > 0 && isLatin(acc[k])) k--;
+        if (k > 0) acc = acc.slice(0, k);
+      }
+      break;
+    }
+    if (!acc) break;
+    lines.push(acc);
+    rest = rest.slice(acc.length);
+  }
+  if (rest) {
+    const last = lines[lines.length - 1] ?? "";
+    let cut = "";
+    for (const ch of last) {
+      if (w(cut + ch) > max - fs) break;
+      cut += ch;
+    }
+    lines[lines.length - 1] = cut + "…";
+  }
+  return lines;
+};
+
+/** 一张卡：徽章 + 类型 + 时间 → 媒体位 → 标题 → 摘要 → 来源与点赞 */
+const ofCard = (x: number, it: OFItem): Live[] => {
+  const P = OF_BY_ID[it.p] ?? OF_PLATS[1];
+  const out: Live[] = [];
+  out.push(lr(x, 214, 232, 176, 10, OF.card, OF.line));
+  const bw = Math.round(P.label.length * 8.2) + 10;
+  out.push(lr(x + 14, 228, bw, 16, 8, P.tint));
+  out.push(lt(x + 14 + bw / 2, 239, P.label, "#ffffff", 8.5, 500, "middle"));
+  out.push(lt(x + 14 + bw + 8, 239, OF_KIND[it.k] ?? it.k, OF.muted, 8.5));
+  if (it.w) out.push(lt(x + 218, 239, it.w, OF.fade, 8.5, 400, "end"));
+
+  const mx = x + 14, my = 248, mw = 204, mh = 70;
+  if (it.k === "video") {
+    out.push(lr(mx, my, mw, mh, 8, "url(#of-cover)"));
+    out.push(lc(mx + mw / 2, my + mh / 2, 13, "#00000059"));
+    out.push(lp("M" + (mx + mw / 2 - 3) + " " + (my + mh / 2 - 6) + "L" + (mx + mw / 2 + 7) + " " + (my + mh / 2) + "L" + (mx + mw / 2 - 3) + " " + (my + mh / 2 + 6) + "Z", "#ffffff"));
+    if (it.d) {
+      out.push(lr(mx + mw - 46, my + mh - 20, 38, 16, 4, "#00000073"));
+      out.push(lt(mx + mw - 27, my + mh - 8, it.d, "#ffffff", 8, 400, "middle", "m"));
+    }
+  } else if (it.k === "list") {
+    out.push(lr(mx, my, mw, mh, 8, P.tint));
+    out.push(lr(mx, my, mw, mh, 8, "url(#of-fade)"));
+    out.push(lt(mx + 12, my + 30, it.r ?? "·", "#ffffff", 26, 600));
+    out.push(lt(mx + 12, my + mh - 10, "热榜", "#ffffffb3", 8.5));
+    if (it.x) out.push(lt(mx + mw - 12, my + mh - 10, ofWrap(it.x, mw - 108, 8.5, 1)[0] ?? "", "#ffffffd9", 8.5, 400, "end"));
+  } else if (it.k === "images" && !it.x) {
+    out.push(lr(mx, my, mw, mh, 8, OF.wash));
+    out.push(lr(mx + mw / 2 - 9, my + 20, 18, 13, 2, "none", OF.fade, 1.2));
+    out.push(lt(mx + mw / 2, my + 48, "没有配图", OF.fade, 8.5, 400, "middle"));
+  } else {
+    out.push(lr(mx, my, mw, mh, 8, P.tint + "14", P.tint + "24"));
+    out.push(lt(mx + 9, my + 18, "❝", P.tint, 11));
+    ofWrap(it.x ?? "", mw - 24, 8.5, 2).forEach((ln, i) =>
+      out.push(lt(mx + 12, my + 32 + i * 12, ln, "#4a463d", 8.5)),
+    );
+    out.push(lt(mx + 12, my + mh - 8, (it.k === "short" ? "文字动态 · " : "摘要 · ") + P.label, OF.fade, 8));
+  }
+
+  const tl = ofWrap(it.t, mw, 10.5, 2);
+  const ty = tl.length > 1 ? 336 : 347;
+  tl.forEach((ln, i) => out.push(lt(mx, ty + i * 13, ln, OF.ink, 10.5, 600)));
+  if (it.k === "video" && it.x) out.push(lt(mx, 360, ofWrap(it.x, mw, 8.5, 1)[0] ?? "", OF.fade, 8.5));
+
+  out.push(lc(mx + 6, 372, 6, P.tint));
+  out.push(lt(mx + 6, 375, P.label.slice(0, 1), "#ffffff", 7, 600, "middle"));
+  out.push(lt(mx + 16, 376, P.host, OF.fade, 8.5));
+  if (it.l) out.push(lt(x + 218, 376, "♡ " + it.l, OF.fade, 8.5, 400, "end"));
   return out;
 };
+
+/** 顶栏 / 页头 / 筛选框 / 追问条：静态外壳 */
+const ofChrome = (): Live[] => [
+  lr(0, 0, 800, 500, 0, OF.bg),
+  // 顶栏
+  lr(40, 46, 20, 20, 6, "#141619"),
+  lt(50, 60, "O", "#ffffff", 11, 600, "middle"),
+  lt(68, 61, "OneFeed", OF.ink, 13, 600),
+  lt(134, 60, "feed · 7 sources", OF.fade, 8, 400, undefined, "m", 1),
+  lr(236, 45, 112, 22, 11, "#f7f2e9", OF.line),
+  lr(239, 47, 36, 18, 9, OF.bg),
+  lt(257, 60, "信息流", OF.ink, 9, 500, "middle"),
+  lt(295, 60, "关注", OF.muted, 9, 400, "middle"),
+  lt(331, 60, "收藏", OF.muted, 9, 400, "middle"),
+  lc(612, 57, 9, "none", OF.fade, 1.3),
+  lp("M617.5 51.5a5.5 5.5 0 1 0 0.7 6.9", "none", OF.fade, 1.3),
+  lr(632, 45, 52, 22, 11, "none", OF.line),
+  lt(658, 59, "采集", OF.fade, 8.5, 400, "middle"),
+  lc(700, 57, 9, "none", OF.fade, 1.3),
+  lp("M703 51.5a6 6 0 1 0 0 9a7 7 0 0 1 0-9z", OF.fade),
+  lc(722, 57, 9, "none", OF.fade, 1.3),
+  lr(718.5, 53, 3.5, 3.5, 1, OF.fade),
+  lr(723, 53, 3.5, 3.5, 1, OF.fade),
+  lr(718.5, 57.5, 3.5, 3.5, 1, OF.fade),
+  lr(723, 57.5, 3.5, 3.5, 1, OF.fade),
+  lc(744, 57, 9, "none", OF.fade, 1.3),
+  lc(744, 52.5, 1.1, OF.fade),
+  lc(744, 57, 1.1, OF.fade),
+  lc(744, 61.5, 1.1, OF.fade),
+  ll(40, 80, 760, 80, OF.line, 1),
+  // 页头：标题 + 时间维度 + 排序
+  lt(40, 99, "全部内容", OF.ink, 11.5, 600),
+  lr(104, 87, 58, 20, 10, "none", OF.line),
+  lr(107, 89, 26, 16, 8, OF.solid),
+  lt(120, 100, "全部", OF.solidFg, 8.5, 500, "middle"),
+  lt(147, 100, "今天", OF.muted, 8.5, 400, "middle"),
+  lr(168, 87, 86, 20, 10, "none", OF.line),
+  lr(171, 89, 42, 16, 8, OF.solid),
+  lt(192, 100, "按新鲜度", OF.solidFg, 8.5, 500, "middle"),
+  lt(235, 100, "按热度", OF.muted, 8.5, 400, "middle"),
+  lr(262, 87, 76, 20, 10, "none", OF.line),
+  lt(300, 100, "只看稍后再看", OF.fade, 8.5, 400, "middle"),
+  lt(760, 100, "7 个平台 · 最近采集 19:51", OF.fade, 8.5, 400, "end"),
+  // 平台条外框（胶囊本体是交互件，另行渲染）
+  lr(40, 108, OF_RAIL_W, 28, 14, OF.bg, OF.line),
+  // 一句话筛
+  lr(40, 144, 720, 34, 10, OF.card, OF.line),
+  lc(60, 161, 4, "none", OF.fade, 1.4),
+  ll(63, 164, 67, 168, OF.fade, 1.4),
+  lt(76, 165, "用一句话筛，比如「只看今天 B 站的 AI」", OF.fade, 9.5),
+  lr(698, 150, 54, 22, 8, OF.solid),
+  lt(725, 165, "筛选", OF.solidFg, 9, 500, "middle"),
+  // 追问条
+  lr(40, 404, 720, 44, 12, OF.card, OF.line),
+  lc(64, 426, 11, "#141619"),
+  lc(64, 426, 5, "none", "#ffffff", 1.4),
+  lt(88, 430, "问 OneFeed：帮我把今天 B 站和知乎的 AI 内容挑出来", OF.fade, 9.5),
+  lr(624, 414, 58, 24, 12, "none", OF.line),
+  lt(653, 430, "刷一刷", OF.muted, 8.5, 400, "middle"),
+  lc(734, 426, 15, OF.solid),
+  lp("M734 433V421M729 426L734 421L739 426", "none", "#ffffff", 1.6),
+];
+
+/**
+ * 02 OneFeed 的成品层：真实界面，平台条可点。
+ * 选中的胶囊反色并描边，卡片与结果行跟着换。
+ */
+function OneFeedLive() {
+  const [sel, setSel] = useState(0);
+  const plat = OF_PLATS[sel] ?? OF_PLATS[0];
+  const summary =
+    sel === 0
+      ? "库里共 589 条；主要来自 知乎热榜 144 条、B 站 120 条、抖音 110 条"
+      : "筛出 " + plat.count + " 条 " + plat.label + " 内容，共 " + plat.count + " 条命中";
+  const body: Live[] = [
+    ...ofChrome(),
+    ...plat.items.slice(0, 3).flatMap((it, i) => ofCard(40 + i * 244, it)),
+  ];
+  const stop = (e: ReactPointerEvent) => e.stopPropagation();
+  return (
+    <>
+      <g aria-hidden="true">
+        {body.map((s, i) => (
+          <LSh key={i} s={s} />
+        ))}
+        <text x={40} y={199} fontSize={9} fill={OF.muted} data-of-summary>
+          {summary}
+        </text>
+      </g>
+      <g>
+        {OF_PLATS.map((p, i) => {
+          const x = OF_CHIP_X[i] ?? 0;
+          const w = ofChipW(p);
+          const on = i === sel;
+          return (
+            <g
+              key={p.id}
+              className="of-chip"
+              data-of={p.id}
+              role="button"
+              tabIndex={0}
+              aria-pressed={on}
+              aria-label={"按平台筛选：" + p.label + "，" + p.count + " 条"}
+              onClick={() => setSel(i)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSel(i);
+                }
+              }}
+              onPointerDown={stop}
+              onPointerUp={stop}
+            >
+              <rect className="of-chip__bg" x={x} y={112} width={w} height={20} rx={10} fill={on ? OF.solid : "none"} />
+              {on ? (
+                <rect className="of-chip__ring" x={x - 1.6} y={110.4} width={w + 3.2} height={23.2} rx={11.6} fill="none" stroke={p.tint || OF.accent} strokeWidth={1.4} />
+              ) : null}
+              {p.tint ? <circle cx={x + 13} cy={122} r={3.5} fill={p.tint} /> : null}
+              <text x={x + (p.tint ? 23 : 11)} y={125.5} fontSize={9.5} fill={on ? OF.solidFg : OF.muted}>
+                {p.label}
+              </text>
+              <text x={x + w - 10} y={125.5} textAnchor="end" fontSize={8.5} fill={on ? "#ffffff99" : OF.fade}>
+                {p.count}
+              </text>
+              <rect x={x} y={112} width={w} height={20} rx={10} fill="none" pointerEvents="all" />
+            </g>
+          );
+        })}
+      </g>
+    </>
+  );
+}
 
 /* 03 DSH 插件生态：五个插件的真实仓库信息 */
 const DSH_PLUGINS: [string, string, string, string][] = [
@@ -454,13 +713,93 @@ const dshLive = (): Live[] => {
       lt(p.x - 76, p.y + 22, repo, DSHP.fade, 7.5, 400, undefined, "m"),
     );
   });
-  out.push(
-    lr(40, 420, 720, 42, 10, "#171a21", DSHP.line),
-    lt(56, 446, "$ dsh plugin install dsh-plugin-autoupdate", DSHP.accent, 9.5, 400, undefined, "m"),
-    lt(744, 446, "cordis plugin · MIT", DSHP.fade, 8.5, 400, "end", "m"),
-  );
   return out;
 };
+
+/* 03 DSH：底部安装命令（各仓库 README 里的真实命令），随聚焦插件变化 */
+const DSH_CMDS = [
+  "dsh plugin --profile web add dsh-plugin-autoupdate",
+  "dsh plugin --profile web add github:publieople/dsh-chat-offscreen",
+  "dsh plugin --profile web add github:publieople/dsh-omniroute-models#v0.2.5",
+  "dsh plugin --profile web add https://github.com/publieople/dsh-pack-maker/releases/latest/download/dsh-pack-maker-0.1.4.tgz",
+  "dsh plugin --profile web add github:publieople/dsh-autostart",
+];
+const GLYPHS = "01<>/_#*+=-xyz";
+
+/** 命令条：换插件时乱码解码，点一下复制 */
+function DshCommand({ step }: { step: number }) {
+  const cmd = DSH_CMDS[step] ?? DSH_CMDS[0];
+  const ref = useRef<SVGTextElement>(null);
+  const [note, setNote] = useState("复制");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - t0) / 620);
+      const n = Math.floor(p * cmd.length);
+      let s = cmd.slice(0, n);
+      for (let i = n; i < Math.min(cmd.length, n + 4); i++) s += cmd[i] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      el.textContent = s;
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else el.textContent = cmd;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [cmd]);
+  const copy = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      ok = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = cmd;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      ta.remove();
+    }
+    setNote(ok ? "已复制" : "复制失败");
+    window.setTimeout(() => setNote("复制"), 1400);
+  };
+  const stop = (e: ReactPointerEvent) => e.stopPropagation();
+  return (
+    <g>
+      <rect x={40} y={420} width={720} height={42} rx={10} fill="#171a21" stroke={DSHP.line} />
+      <text x={56} y={446} fontSize={9} fill={DSHP.fade} className="lv-m">$</text>
+      <text ref={ref} x={68} y={446} fontSize={8.4} fill={DSHP.accent} className="lv-m" data-dsh-cmd />
+      <g
+        className="of-chip"
+        data-dsh-copy
+        role="button"
+        tabIndex={0}
+        aria-label="复制安装命令"
+        onClick={() => void copy()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            void copy();
+          }
+        }}
+        onPointerDown={stop}
+        onPointerUp={stop}
+      >
+        <rect x={694} y={429} width={58} height={24} rx={12} fill="none" stroke={DSHP.line} pointerEvents="all" />
+        <text x={723} y={445} textAnchor="middle" fontSize={9} fill={note === "复制" ? DSHP.muted : DSHP.accent} data-dsh-copy-note>
+          {note}
+        </text>
+      </g>
+    </g>
+  );
+}
 
 const SCENES: Record<ArtSpec["variant"], () => Scene> = {
   museum,
@@ -538,9 +877,12 @@ function LSh({ s }: { s: Live }) {
 export function WorkArt({ spec, index, step }: { spec: ArtSpec; index: number; step: number }) {
   const { plot, build, live, focus, grad, fg, railBg, railFg } = SCENES[spec.variant]();
   const n = focus.length;
+  /* OneFeed 的成品层要能被点（平台切换），所以这一幅不能整体对读屏隐藏 */
+  const isOF = spec.variant === "onefeed";
+  const isDSH = spec.variant === "dsh";
 
   return (
-    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden={isOF ? undefined : "true"}>
       <defs>
         <pattern id={`wsg-${index}`} width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0H0V20" fill="none" stroke="currentColor" strokeOpacity=".09" />
@@ -556,14 +898,14 @@ export function WorkArt({ spec, index, step }: { spec: ArtSpec; index: number; s
       <rect width="800" height="500" fill={`url(#wsg-${index})`} />
 
       {/* ── plot：测绘层 ── */}
-      <g className="plot">
+      <g className="plot" aria-hidden="true">
         {plot.map((s, i) => (
           <Sh key={`p${i}`} s={s} build />
         ))}
       </g>
 
       {/* ── build：施工层 ── */}
-      <g className="build">
+      <g className="build" aria-hidden="true">
         {build.map((s, i) => (
           <Sh key={`b${i}`} s={s} build />
         ))}
@@ -575,21 +917,30 @@ export function WorkArt({ spec, index, step }: { spec: ArtSpec; index: number; s
           <rect width="800" height="500" data-live-clip />
         </clipPath>
         <g clipPath={`url(#ws-live-${index})`}>
-          {live.map((s, i) => (
-            <LSh key={`l${i}`} s={s} />
-          ))}
-          {focus.map((fs, i) => (
-            <g key={`f${i}`} className="live-state" data-on={i === step ? true : undefined}>
-              {fs.map((s, j) => (
-                <LSh key={`j${j}`} s={s} />
-              ))}
-            </g>
-          ))}
-          <rect x="40" y="486" width="110" height="2" fill={railBg} />
-          <rect x="40" y="486" width={(110 * (step + 1)) / n} height="2" fill={railFg} />
-          <text x="760" y="490" textAnchor="end" className="lv-m" fill={fg} fontSize="9" data-ws-counter>
-            {`0${step + 1} / 0${n}`}
-          </text>
+          {isOF ? (
+            <OneFeedLive />
+          ) : (
+            live.map((s, i) => (
+              <LSh key={`l${i}`} s={s} />
+            ))
+          )}
+          <g aria-hidden="true">
+            {focus.map((fs, i) => (
+              <g key={`f${i}`} className="live-state" data-on={i === step ? true : undefined}>
+                {fs.map((s, j) => (
+                  <LSh key={`j${j}`} s={s} />
+                ))}
+              </g>
+            ))}
+          </g>
+          {isDSH ? <DshCommand step={step} /> : null}
+          <g aria-hidden="true">
+            <rect x="40" y="486" width="110" height="2" fill={railBg} />
+            <rect x="40" y="486" width={(110 * (step + 1)) / n} height="2" fill={railFg} />
+            <text x="760" y="490" textAnchor="end" className="lv-m" fill={fg} fontSize="9" data-ws-counter>
+              {`0${step + 1} / 0${n}`}
+            </text>
+          </g>
         </g>
         <path d="M0 0V500" className="scan" data-live-scan />
       </g>

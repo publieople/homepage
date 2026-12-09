@@ -13,16 +13,12 @@ export function Work() {
 
   /* 成品层逐态：点击画面 / 横向拖动 / 按钮都能推进，与参考站的 drag ↔ 同义 */
   const [steps, setSteps] = useState<number[]>(() => WORK.map(() => 0));
-  /* 蓝图 ↔ 成品 视图切换 */
-  const [views, setViews] = useState<string[]>(() => WORK.map(() => "live"));
   const dragX = useRef<Record<number, number | null>>({});
 
   const bump = (i: number, dir: number) => {
     const n = WORK[i]?.states.length ?? 1;
     setSteps((prev) => prev.map((s, k) => (k === i ? (s + dir + n) % n : s)));
   };
-  const toggleView = (i: number) =>
-    setViews((prev) => prev.map((v, k) => (k === i ? (v === "live" ? "plan" : "live") : v)));
   const onDown = (i: number) => (e: ReactPointerEvent<HTMLDivElement>) => {
     dragX.current[i] = e.clientX;
   };
@@ -248,30 +244,14 @@ export function Work() {
                 <a href="#contact" className="btn btn--ghost">
                   聊这个项目 <span className="arrow" aria-hidden="true">→</span>
                 </a>
-                <button
-                  type="button"
-                  className="btn btn--ghost btn--sm"
-                  data-ws-next
-                  onClick={() => bump(i, 1)}
-                >
-                  下一态 <span className="arrow" aria-hidden="true">→</span>
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--ghost btn--sm"
-                  data-ws-view
-                  onClick={() => toggleView(i)}
-                >
-                  {views[i] === "live" ? "看蓝图" : "看成品"}
-                </button>
               </div>
+              <p className="ws__hint note">点击看细节 · 横向拖动翻页</p>
             </div>
             <div
               className="ws__art"
-              aria-hidden="true"
+              aria-hidden={item.variant === "onefeed" ? undefined : true}
               data-ws-art
               data-cursor="drag ↔"
-              data-view={views[i]}
               onPointerDown={onDown(i)}
               onPointerUp={onUp(i)}
             >
@@ -284,7 +264,6 @@ export function Work() {
                   variant: item.variant,
                 }}
               />
-              <span className="ws__hint note">点击看细节 · 横向拖动翻页</span>
             </div>
           </div>
         ))}

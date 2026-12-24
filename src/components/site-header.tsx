@@ -10,7 +10,14 @@ const ACCENTS = ["blue", "orange", "lime"];
 export function SiteHeader() {
   const fillRef = useRef<HTMLSpanElement>(null);
   const tagRef = useRef<HTMLSpanElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // 标志的进场动画（最晚 3.1s 结束）播完后撤掉，之后悬停只循环擦除与重现
+  useEffect(() => {
+    const t = window.setTimeout(() => brandRef.current?.setAttribute("data-live", ""), 3200);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -54,7 +61,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="site-header wrap">
-        <a href="#top" className="brand" aria-label="人民公仆, 首页">
+        <a ref={brandRef} href="#top" className="brand" aria-label="人民公仆, 首页">
           <Monogram className="brand__mark" />
           <span className="brand__name note note--ink">
             人民公仆<span className="brand__role"> / AI 应用工程</span>

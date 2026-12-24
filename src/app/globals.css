@@ -339,29 +339,43 @@ p,.lead,.step__body,.service__body,.blog__desc{
   stroke-linejoin:miter;
   stroke-dasharray:1;
   stroke-dashoffset:0;
-  transition:stroke-dashoffset .55s var(--ease-in-out);
-  animation:brandPlot .9s var(--ease-in-out) 1.9s backwards
+  transition:stroke-dashoffset .55s var(--ease-in-out)
 }
 .brand__mark path:nth-of-type(2){
-  transition-delay:.1s;
-  animation-delay:2.08s
+  transition-delay:.1s
 }
 .brand__dot{
   fill:var(--accent);
   transform-box:fill-box;
   transform-origin:50%;
-  transition:fill var(--dur-1) var(--ease-out),transform .5s cubic-bezier(.34,1.56,.64,1) .22s,opacity .25s var(--ease-out) .22s;
+  transition:fill var(--dur-1) var(--ease-out),transform .5s cubic-bezier(.34,1.56,.64,1) .22s,opacity .25s var(--ease-out) .22s
+}
+/* 进场只画一遍：画完后 SiteHeader 给 .brand 加 data-live 撤掉这条动画，
+   否则每次鼠标移开都会重新触发带延迟的进场，标志会先消失几秒 */
+.brand:not([data-live]) .brand__mark path,.resume__brand .brand__mark path{
+  animation:brandPlot .9s var(--ease-in-out) 1.9s backwards
+}
+.brand:not([data-live]) .brand__mark path:nth-of-type(2),.resume__brand .brand__mark path:nth-of-type(2){
+  animation-delay:2.08s
+}
+.brand:not([data-live]) .brand__dot,.resume__brand .brand__dot{
   animation:brandPop .6s var(--ease-out) 2.5s backwards
 }
-/* 悬停或键盘聚焦时，P、O 倒着擦掉、句点缩走；移开后按相反过程重新描出来。
-   进场只做一次（animation 不带 forwards），平时就是画好的状态，悬停靠 transition 倒放 */
-.brand:hover .brand__mark path,.brand:focus-visible .brand__mark path{
-  stroke-dashoffset:1
+/* 悬停或键盘聚焦时反复倒放再重播：P、O 擦掉、句点缩走，紧接着重新描出来，停着就一直循环。
+   移开时动画撤掉，靠 transition 回到画好的状态 */
+.brand[data-live]:hover .brand__mark path,.brand[data-live]:focus-visible .brand__mark path{
+  animation:brandCycle 1.6s var(--ease-in-out) infinite
 }
-.brand:hover .brand__dot,.brand:focus-visible .brand__dot{
-  opacity:0;
-  transform:scale(0) rotate(-90deg);
-  transition:transform .28s var(--ease-in-out),opacity .2s var(--ease-out)
+.brand[data-live]:hover .brand__mark path:nth-of-type(2),.brand[data-live]:focus-visible .brand__mark path:nth-of-type(2){
+  animation-delay:.06s
+}
+.brand[data-live]:hover .brand__dot,.brand[data-live]:focus-visible .brand__dot{
+  animation:brandDotCycle 1.6s var(--ease-out) infinite
+}
+@media (prefers-reduced-motion:reduce){
+  .brand[data-live]:hover .brand__mark path,.brand[data-live]:hover .brand__dot,.brand[data-live]:focus-visible .brand__mark path,.brand[data-live]:focus-visible .brand__dot{
+    animation:none
+  }
 }
 @keyframes brandPlot{
   from{
@@ -369,6 +383,39 @@ p,.lead,.step__body,.service__body,.blog__desc{
   }
   to{
     stroke-dashoffset:0
+  }
+}
+@keyframes brandCycle{
+  0%,8%{
+    stroke-dashoffset:0
+  }
+  34%,38%{
+    stroke-dashoffset:1
+  }
+  74%,100%{
+    stroke-dashoffset:0
+  }
+}
+@keyframes brandDotCycle{
+  0%,28%{
+    opacity:1;
+    transform:scale(1) rotate(0)
+  }
+  36%{
+    opacity:0;
+    transform:scale(0) rotate(-90deg)
+  }
+  64%{
+    opacity:0;
+    transform:scale(0) rotate(-90deg)
+  }
+  72%{
+    opacity:1;
+    transform:scale(1.5) rotate(0)
+  }
+  80%,100%{
+    opacity:1;
+    transform:scale(1) rotate(0)
   }
 }
 @keyframes brandPop{

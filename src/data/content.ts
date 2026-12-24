@@ -50,10 +50,10 @@ export const WORK: Work[] = [
   {
     no: "02",
     year: "2026 — 至今",
-    stack: ["Python 3.12", "七平台聚合", "MIT"],
+    stack: ["Python 3.12", "多平台聚合", "MIT"],
     title: "OneFeed",
     client: "publieople/onefeed",
-    desc: "一屏刷完七个平台——B 站、抖音、小红书、知乎、知乎热榜、掘金、V2EX。本地跑，不登录也能聚合公开内容，配 AI 助手追问单条内容。",
+    desc: "插件式的多平台聚合信息流：每个平台是一个插件，装上就多一路内容。本地跑，不登录也能刷公开内容，配 AI 助手追问单条。",
     variant: "onefeed",
     links: [
       { label: "打开网站", href: "https://publieople.github.io/onefeed/" },

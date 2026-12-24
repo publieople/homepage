@@ -179,6 +179,12 @@ export function OneFeedCard({ active }: { active: boolean }) {
               </li>
             ))}
           </ol>
+          <p className="wf1__more" data-dim={solo !== null || undefined}>
+            <i aria-hidden="true">+</i>
+            <span>
+              更多平台<em>装个插件就行</em>
+            </span>
+          </p>
         </>
       )}
     </div>

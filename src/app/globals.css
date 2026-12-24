@@ -2139,6 +2139,39 @@ html.lenis,html.lenis body{
   text-decoration:underline;
   text-decoration-thickness:2px
 }
+.wf1__more{
+  pointer-events:none;
+  color:#6d675b;
+  align-items:center;
+  gap:.55em;
+  font-size:clamp(12px,1.45cqw,17px);
+  font-weight:500;
+  transition:opacity .3s;
+  display:flex;
+  position:absolute;
+  bottom:clamp(12px,2.4cqw,24px);
+  left:clamp(14px,3.4cqw,44px)
+}
+.wf1__more[data-dim]{
+  opacity:.35
+}
+.wf1__more i{
+  border:1.5px dashed;
+  border-radius:50%;
+  place-items:center;
+  width:1.6em;
+  height:1.6em;
+  font-style:normal;
+  font-size:.9em;
+  line-height:1;
+  display:grid
+}
+.wf1__more em{
+  opacity:.75;
+  margin-left:.45em;
+  font-style:normal;
+  font-weight:400
+}
 .wf1__feed{
   pointer-events:none;
   position:absolute;

@@ -26,7 +26,7 @@ const PROJECTS = [
   },
   {
     k: "OneFeed",
-    v: "一屏刷完七个平台的信息流聚合器，本地运行不需登录，配 AI 追问单条内容。",
+    v: "插件式的多平台信息流聚合器，本地运行不需登录，配 AI 追问单条内容。",
     link: "仓库",
     href: "https://github.com/publieople/onefeed",
   },

@@ -2,12 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-// 编号 = 目标区块在页面里的编号（work.tsx [02] / capabilities.tsx [03] / about.tsx [04] / blog.tsx [06]）
+// 编号 = 目标区块在页面里的编号（work.tsx [02] / capabilities.tsx [03] / about.tsx [04] / blog.tsx [05]）
 export const NAV = [
   { n: "02", label: "作品", href: "#work" },
   { n: "03", label: "能力", href: "#cap" },
   { n: "04", label: "关于", href: "#about" },
-  { n: "06", label: "写作", href: "#blog" },
+  { n: "05", label: "写作", href: "#blog" },
 ];
 
 /** base：站内在 /resume 这类子页用 "/"，把锚点指回首页 */

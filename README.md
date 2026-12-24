@@ -10,8 +10,20 @@
 ```bash
 npm install
 npm run dev -- --port 3411   # http://localhost:3411
-npm run build                 # 静态产物在 .next/
+npm run build                 # 静态产物在 out/
+npm run sync                  # 只同步 GitHub 和博客的数据
 ```
+
+## 自动更新
+
+`dev` / `build` 前会同步 GitHub 和博客，线上每天早上 6 点（上海）自动重新发布一次。
+取不到数据时沿用上一次的快照，构建不会失败。本机同步 GitHub 借用已登录的 `gh`，或设 `GITHUB_TOKEN`。
+
+- **更多项目**（作品区第四屏）：公开、不是 fork、没归档、写了简介的仓库自动出现，取最近更新的 12 个。
+  名字取 README 一级标题，介绍取仓库简介；不想展示就给仓库加 `hide-home` 标签。
+- **展台里的 3 个作品**：手写在 `src/data/content.ts` 的 `WORK`，每个配一张 `src/components/cards/` 里的卡片；列在这里的仓库不会在「更多项目」里重复。
+- **数字**：文章数和自有仓库数（不含 fork）自动统计，其余数字仍是手写。
+- 仓库连续 60 天没有提交时 GitHub 会停掉定时任务，到 Actions 页面重新启用即可。
 
 ## 自检
 
@@ -60,7 +72,7 @@ src/
 │   ├── hero.tsx          首屏 + 机器行逐词生成
 │   ├── manifesto.tsx     描边字 ↔ 实心字 clip-path 填充
 │   ├── work.tsx          pinned 作品展台
-│   ├── work-art.tsx      作品蓝图 SVG（plot / build / live 三层）
+│   ├── cards/            作品区四张互动卡片（第四张是自动更新的目录）
 │   ├── capabilities.tsx  四个能力域（人 / 民 / 公 / 仆）
 │   ├── about.tsx         简历事实 + 四步流程（左栏步骤 / 右栏产出清单）
 │   ├── blog.tsx          写作列表
@@ -101,7 +113,7 @@ src/
   `[data-reveal="lines"]` 用 SplitText lines yPercent 110→0
 - `[data-wireframe]`：scrub `clipPath: inset(...)` 从左到右展开
 - `[data-draw]`：scrub scaleX 0→1；`[data-parallax]`：yPercent 双向 scrub
-- 作品区：ScrollTrigger pin + scrub，每项 3.2s 片段，计数器/阶段条/进度点同步
+- 作品区：ScrollTrigger pin + scrub，四屏，每屏先描线框再揭开成品，计数器与底部标签同步
 
 ### 外链跳转（`transition.tsx`）
 
@@ -166,7 +178,7 @@ App Router 默认开 StrictMode，dev 下 effect 会「挂载 → 卸载 → 挂
 - 参考站是 Astro 多页 + View Transitions；本项目是 Next.js 单页，**页面切换遮罩改为由页内跳转触发**
   （单页站没有路由切换）：点导航 → 遮罩盖住（列栅格升起 + 引导线 + monogram 描线 + 计数 0→100%）
   → 内容跳转 → 遮罩揭开。遮罩本体（`.pt`）按参考站 `chunks/transition.*.js` 的 `cover()/reveal()` 逐条移植。
-- 作品区 SVG 为程序生成的蓝图插画，非真实项目截图。
+- 作品区线框按卡片里 `[data-wire]` 元素的真实位置生成；卡片是可操作的演示，非项目截图。
 - 命令面板只做了跳转列表，参考站有更完整的搜索。
 - **页头导航悬停**：参考站是「文字上浮、强调色副本从下接住」的滚动效果，意义不明确，
   且旧实现会把文字滚出 `overflow` 盒直接消失。本站改成「编号与标签同时变强调色 +

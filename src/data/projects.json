@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-12-24T09:20:00.906Z",
+  "total": 29,
+  "projects": [
+    {
+      "name": "strokeflow",
+      "title": "strokeflow",
+      "desc": "跨平台全局鼠标手势工具，Windows GPUI 设置界面，Apache-2.0",
+      "url": "https://github.com/publieople/strokeflow",
+      "site": null,
+      "language": "Rust",
+      "pushed": "2026-12-24"
+    },
+    {
+      "name": "design-museum",
+      "title": "前端设计博物馆",
+      "desc": "前端设计博物馆 —— 把说不出口的前端效果做成可交互标本：30 条中英术语对照、参数可调、一键复制成给 AI 的设计需求",
+      "url": "https://github.com/publieople/design-museum",
+      "site": "https://publieople.github.io/design-museum/",
+      "language": "TypeScript",
+      "pushed": "2026-12-24"
+    },
+    {
+      "name": "onefeed",
+      "title": "OneFeed",
+      "desc": "一屏刷完 B站、抖音、小红书 —— spec 驱动的多平台信息流聚合（AI+X 黑客松）",
+      "url": "https://github.com/publieople/onefeed",
+      "site": "https://publieople.github.io/onefeed/",
+      "language": "Python",
+      "pushed": "2026-12-06"
+    },
+    {
+      "name": "onefeed-plugins",
+      "title": "OneFeed 插件仓库",
+      "desc": "OneFeed 官方示例插件集：一个目录一个平台，QuickJS 沙箱，只读信息流",
+      "url": "https://github.com/publieople/onefeed-plugins",
+      "site": null,
+      "language": "JavaScript",
+      "pushed": "2026-12-06"
+    },
+    {
+      "name": "pi-date-position",
+      "title": "π 日签",
+      "desc": "今天的日期在 π 的第几位 · 在线展示站（Vite + React，GitHub Pages 自动部署）",
+      "url": "https://github.com/publieople/pi-date-position",
+      "site": "https://publieople.github.io/pi-date-position/",
+      "language": "TypeScript",
+      "pushed": "2026-12-01"
+    },
+    {
+      "name": "piper-arm-vision",
+      "title": "PiPER 机械臂视觉抓取",
+      "desc": "AgileX PiPER 机械臂 + 腕部深度相机的视觉抓取：方盒/螺丝/瓶身侧夹/瓶盖四类任务实机跑通，像素闭环伺服 + IK 预检，纯经典几何不用神经网络",
+      "url": "https://github.com/publieople/piper-arm-vision",
+      "site": null,
+      "language": "Python",
+      "pushed": "2026-11-10"
+    },
+    {
+      "name": "cloud-music-porter",
+      "title": "cloud-music-porter",
+      "desc": "把你自己合法获取的音频送进网易云音乐云盘：自动识别 VIP 受限歌曲，用自备音源（LX Music 自定义源 / MusicFree 插件）解析下载，秒传或上传到音乐云盘。",
+      "url": "https://github.com/publieople/cloud-music-porter",
+      "site": null,
+      "language": "JavaScript",
+      "pushed": "2026-11-01"
+    },
+    {
+      "name": "dustshot",
+      "title": "Dustshot",
+      "desc": "Wayland-native screenshot, annotation, OCR and pinboard tool (GTK 4, Python)",
+      "url": "https://github.com/publieople/dustshot",
+      "site": null,
+      "language": "Python",
+      "pushed": "2026-10-15"
+    },
+    {
+      "name": "dsh-plugin-autoupdate",
+      "title": "dsh-plugin-autoupdate",
+      "desc": "Supply-chain-aware plugin updater for DeepSeek Harness: applies only versions pnpm release-age policy allows, snapshots and rolls back.",
+      "url": "https://github.com/publieople/dsh-plugin-autoupdate",
+      "site": null,
+      "language": "JavaScript",
+      "pushed": "2026-10-14"
+    },
+    {
+      "name": "hermes-config-kit",
+      "title": "Hermes Config Kit",
+      "desc": "Publieople的Hermes数字孪生 — 完整Agent配置、150+ Skills、自同步备份。clone → setup.sh → 复现完全相同的魔术师。",
+      "url": "https://github.com/publieople/hermes-config-kit",
+      "site": null,
+      "language": "Python",
+      "pushed": "2026-10-11"
+    },
+    {
+      "name": "dsh-chat-offscreen",
+      "title": "dsh-chat-offscreen",
+      "desc": "DSH Web plugin: keep long chat sessions responsive by skipping layout/paint for off-screen transcript rows (content-visibility).",
+      "url": "https://github.com/publieople/dsh-chat-offscreen",
+      "site": null,
+      "language": "TypeScript",
+      "pushed": "2026-09-11"
+    },
+    {
+      "name": "dsh-omniroute-models",
+      "title": "dsh-omniroute-models",
+      "desc": "DSH plugin: searchable/filterable model manager for OmniRoute (or any OpenAI-compatible gateway) — provider directory, modality discovery, multi-select enable.",
+      "url": "https://github.com/publieople/dsh-omniroute-models",
+      "site": null,
+      "language": "JavaScript",
+      "pushed": "2026-09-07"
+    },
+    {
+      "name": "dsh-autostart",
+      "title": "dsh-autostart",
+      "desc": "DSH (DeepSeek Harness) plugin: autostart dsh web via systemd user service on WSL/Linux",
+      "url": "https://github.com/publieople/dsh-autostart",
+      "site": null,
+      "language": "JavaScript",
+      "pushed": "2026-08-18"
+    },
+    {
+      "name": "BootKeeper",
+      "title": "BootKeeper",
+      "desc": "Windows autostart manager with modern UI, i18n, and AI-friendly MCP interface",
+      "url": "https://github.com/publieople/BootKeeper",
+      "site": null,
+      "language": "Rust",
+      "pushed": "2026-08-04"
+    },
+    {
+      "name": "gh-stars-organizer",
+      "title": "gh-stars-organizer",
+      "desc": "AI-powered GitHub stars organizer — agent skill for categorizing starred repos into GitHub Lists",
+      "url": "https://github.com/publieople/gh-stars-organizer",
+      "site": null,
+      "language": null,
+      "pushed": "2026-07-28"
+    },
+    {
+      "name": "REgent",
+      "title": "REgent",
+      "desc": "Reverse any Git repository into a structured natural-language specification; rebuild or refactor from the spec.",
+      "url": "https://github.com/publieople/REgent",
+      "site": null,
+      "language": "Python",
+      "pushed": "2026-07-26"
+    },
+    {
+      "name": "astrbot_plugin_ai_image_detect",
+      "title": "astrbot_plugin_ai_image_detect",
+      "desc": "AI-generated image detection (Sightengine) for AstrBot",
+      "url": "https://github.com/publieople/astrbot_plugin_ai_image_detect",
+      "site": null,
+      "language": "Python",
+      "pushed": "2026-07-06"
+    },
+    {
+      "name": "models-dev-skill",
+      "title": "models-dev-skill",
+      "desc": "Hermes skill: query models.dev API to compare AI model pricing across providers",
+      "url": "https://github.com/publieople/models-dev-skill",
+      "site": null,
+      "language": null,
+      "pushed": "2026-06-30"
+    },
+    {
+      "name": "brain-game",
+      "title": "Brain-Game",
+      "desc": "Brain-Controlled Game Platform — EEG + vision fusion control games",
+      "url": "https://github.com/publieople/brain-game",
+      "site": null,
+      "language": "CSS",
+      "pushed": "2026-06-01"
+    },
+    {
+      "name": "qwen_autogui",
+      "title": "qwen_autogui",
+      "desc": "复现 https://github.com/tech-shrimp/qwen_autogui",
+      "url": "https://github.com/publieople/qwen_autogui",
+      "site": null,
+      "language": "Python",
+      "pushed": "2026-02-19"
+    },
+    {
+      "name": "AI_learning_group",
+      "title": "AI_learning_group",
+      "desc": "上海中侨职业技术大学人工智能学习小组",
+      "url": "https://github.com/publieople/AI_learning_group",
+      "site": null,
+      "language": "Python",
+      "pushed": "2025-09-07"
+    }
+  ]
+}

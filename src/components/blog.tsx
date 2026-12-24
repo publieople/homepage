@@ -10,7 +10,7 @@ export function Blog() {
   return (
     <section className="section wrap" id="blog">
       <header className="section-head">
-        <span className="note note--ink">[06] 写作</span>
+        <span className="note note--ink">[05] 写作</span>
         <a className="note" href="https://blog.for-people.cn/" rel="noopener">
           全部文章 →
         </a>

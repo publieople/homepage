@@ -1,3 +1,6 @@
+import feed from "./blog-posts.json";
+import github from "./projects.json";
+
 export type Work = {
   no: string;
   year: string;
@@ -5,12 +8,12 @@ export type Work = {
   title: string;
   client: string;
   desc: string;
-  /** 画面原型：每条作品画自己的界面或形态 */
-  variant: "museum" | "onefeed" | "dsh";
-  /** 真实可核实的项目地址（仓库） */
+  /** 用哪张互动卡片，见 components/cards */
+  variant: "museum" | "onefeed" | "strokeflow";
+  /** 真实可核实的项目地址，第一个是主按钮 */
   links: { label: string; href: string }[];
-  /** 成品层逐态说明，与线稿的高亮态一一对应 */
-  states: string[];
+  /** 卡片怎么玩 */
+  hint: string;
 };
 
 export type Cap = {
@@ -38,8 +41,11 @@ export const WORK: Work[] = [
     client: "publieople/design-museum",
     desc: "给界面效果起个名字，再让 AI 照着实现。44 条设计词条、五个展厅，中英双语，每条配能实时调参的活示例和一键复制的提示词。",
     variant: "museum",
-    links: [{ label: "查看仓库", href: "https://github.com/publieople/design-museum" }],
-    states: ["落地页 · 检索即进入展厅", "展厅 · 五类标本网格", "标本详情 · 参数可调、提示词可复制"],
+    links: [
+      { label: "打开网站", href: "https://publieople.github.io/design-museum/" },
+      { label: "查看仓库", href: "https://github.com/publieople/design-museum" },
+    ],
+    hint: "拖动滑杆，看效果怎么变",
   },
   {
     no: "02",
@@ -49,31 +55,25 @@ export const WORK: Work[] = [
     client: "publieople/onefeed",
     desc: "一屏刷完七个平台——B 站、抖音、小红书、知乎、知乎热榜、掘金、V2EX。本地跑，不登录也能聚合公开内容，配 AI 助手追问单条内容。",
     variant: "onefeed",
-    links: [{ label: "查看仓库", href: "https://github.com/publieople/onefeed" }],
-    states: ["信息流 · 七平台聚合", "筛选 · 按平台与类型", "追问 · Agent 就单条继续"],
+    links: [
+      { label: "打开网站", href: "https://publieople.github.io/onefeed/" },
+      { label: "查看仓库", href: "https://github.com/publieople/onefeed" },
+    ],
+    hint: "点平台名，只看它的内容",
   },
   {
     no: "03",
     year: "2026 — 至今",
-    stack: ["DSH 插件", "自动更新", "配置包"],
-    title: "DeepSeek Harness 插件生态",
-    client: "publieople · 5 个开源插件",
-    desc: "为 DeepSeek Harness 写的五个开源插件：自动更新、长会话离屏渲染、模型管理、配置包导入导出、开机自启。",
-    variant: "dsh",
+    stack: ["Rust", "GPUI 原生界面", "Windows"],
+    title: "strokeflow",
+    client: "publieople/strokeflow",
+    desc: "全局鼠标手势工具。按住右键画一笔，松手就执行：复制、关标签、切窗口都不用再找按钮。内置 66 条手势，也能按应用单独设置。",
+    variant: "strokeflow",
     links: [
-      { label: "自动更新", href: "https://github.com/publieople/dsh-plugin-autoupdate" },
-      { label: "离屏渲染", href: "https://github.com/publieople/dsh-chat-offscreen" },
-      { label: "模型管理", href: "https://github.com/publieople/dsh-omniroute-models" },
-      { label: "配置包", href: "https://github.com/publieople/dsh-pack-maker" },
-      { label: "开机自启", href: "https://github.com/publieople/dsh-autostart" },
+      { label: "下载", href: "https://github.com/publieople/strokeflow/releases/latest" },
+      { label: "查看仓库", href: "https://github.com/publieople/strokeflow" },
     ],
-    states: [
-      "自动更新 · 只装策略允许的版本，可回滚",
-      "离屏渲染 · 长会话不卡",
-      "模型管理 · 网关目录与多选",
-      "配置包 · 导入导出",
-      "开机自启 · systemd 托管",
-    ],
+    hint: "在卡片上画一笔，或点下面的手势",
   },
 ];
 
@@ -82,14 +82,14 @@ export const CAPS: Cap[] = [
     ch: "人",
     name: "写作与博客",
     desc: "把复杂的事讲成人能看懂的样子——每两周一篇深度文章，一个持续更新的博客。",
-    ev: ["27 篇", "每两周一篇", "长期更新"],
+    ev: [`${feed.total} 篇`, "每两周一篇", "长期更新"],
     href: "https://blog.for-people.cn/",
   },
   {
     ch: "民",
     name: "开源与工具",
     desc: "让好用的东西被更多人用上——插件、术语表、文档站，和能直接装的 Skills。",
-    ev: ["5 个 DSH 插件", "44 个设计标本", "53 个自有仓库"],
+    ev: ["5 个 DSH 插件", "44 个设计标本", `${github.total} 个自有仓库`],
     href: "https://github.com/publieople",
   },
   {

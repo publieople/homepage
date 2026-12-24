@@ -51,6 +51,12 @@ export function Cursor() {
       setPtX(e.clientX);
       setPtY(e.clientY);
       if (!hovered) label.textContent = readout(e.clientX, e.clientY);
+      // 指针压在文字上时收起坐标，别挡着读
+      const over = e.target as Node | null;
+      el.classList.toggle(
+        "is-text",
+        !!over && [...over.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && !!n.textContent?.trim()),
+      );
 
       const target = e.target as HTMLElement | null;
       const btn = target?.closest?.(".btn, .tool") as HTMLElement | null;
@@ -73,7 +79,7 @@ export function Cursor() {
 
     const onOver = (e: PointerEvent) => {
       const t = e.target as HTMLElement | null;
-      const node = t?.closest?.("a, button, summary, [data-cursor]") as HTMLElement | null;
+      const node = t?.closest?.("[data-cursor], a, button, summary") as HTMLElement | null;
       if (node === hovered) return;
       hovered = node;
       el.classList.toggle("is-hover", !!node);

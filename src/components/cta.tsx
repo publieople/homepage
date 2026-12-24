@@ -4,7 +4,7 @@ export function Cta() {
   return (
     <section className="section wrap cta">
       <header className="section-head">
-        <span className="note note--ink">[07] 下一步</span>
+        <span className="note note--ink">[06] 下一步</span>
         <span className="note">30 分钟</span>
       </header>
       <p className="h2 cta__title" data-reveal="lines">告诉我你想做什么。</p>

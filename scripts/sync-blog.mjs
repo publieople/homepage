@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * 从博客 RSS 拉最新三篇，写进 src/data/blog-posts.json（已提交，页面按快照渲染）。
+ * 从博客 RSS 拉最新三篇、从 sitemap 数文章总数，写进 src/data/blog-posts.json（已提交，页面按快照渲染）。
  * dev / build 前自动跑；外网不可用或解析失败时保留旧快照并正常退出，构建不会因此失败。
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const FEED = "https://blog.for-people.cn/api/rss";
+const SITEMAP = "https://blog.for-people.cn/sitemap.xml";
 const OUT = path.join(process.cwd(), "src/data/blog-posts.json");
 const UA = "Mozilla/5.0 (compatible; publieople-homepage/1.0)";
 const LIMIT = 3;
@@ -50,6 +51,16 @@ function parseItems(xml) {
     .filter(Boolean);
 }
 
+/** 数不出来就沿用上一次的总数 */
+async function countPosts() {
+  try {
+    const res = await fetch(SITEMAP, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(15000) });
+    const urls = (await res.text()).match(/<loc>[^<]*\/article\/[^<]*<\/loc>/g);
+    if (urls) return new Set(urls).size;
+  } catch {}
+  return JSON.parse(await readFile(OUT, "utf8")).total;
+}
+
 async function main() {
   const res = await fetch(FEED, {
     headers: { "user-agent": UA },
@@ -61,7 +72,7 @@ async function main() {
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(
     OUT,
-    JSON.stringify({ generatedAt: new Date().toISOString(), posts }, null, 2) + "\n",
+    JSON.stringify({ generatedAt: new Date().toISOString(), total: await countPosts(), posts }, null, 2) + "\n",
   );
   console.log("blog: 同步 " + posts.length + " 篇 → " + path.relative(process.cwd(), OUT));
 }

@@ -1,12 +1,15 @@
 "use client";
 
+import feed from "@/data/blog-posts.json";
+import github from "@/data/projects.json";
+
 const FACTS = [
   { k: "身份", v: "AI 应用工程 · 技术负责人" },
   { k: "Agent 落地", v: "方案 → 上线 · 工具链 / 记忆 / 权限 / 审计" },
   { k: "推理基建", v: "Ollama / vLLM / ComfyUI · 私有化部署" },
   { k: "交付闭环", v: "设计 → 开发 → 部署 → 运维 · 一个人闭环" },
-  { k: "开源", v: "5 个 DSH 插件 · 53 个公开仓库" },
-  { k: "内容", v: "27 篇深度文章 · 每两周一篇" },
+  { k: "开源", v: `5 个 DSH 插件 · ${github.total} 个自有仓库` },
+  { k: "内容", v: `${feed.total} 篇深度文章 · 每两周一篇` },
 ];
 
 const STEPS = [
@@ -62,7 +65,7 @@ export function About() {
       </div>
 
       <header className="section-head" style={{ marginTop: "var(--section)" }}>
-        <span className="note note--ink">[05] 怎么做事</span>
+        <span className="note note--ink">[04] 怎么做事</span>
         <span className="note">四步</span>
       </header>
       <div className="grid-12">

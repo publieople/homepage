@@ -21,7 +21,7 @@ const win = (id: number, ...names: string[]): Win => ({
 
 export const DESK: Desk = {
   at: 0,
-  wins: [win(1, "博客", "OneFeed"), win(11, "代码", "终端"), win(21, "音乐", "歌词")],
+  wins: [win(1, "演示页面 1", "演示页面 2"), win(11, "演示页面 3", "演示页面 4"), win(21, "演示页面 5", "演示页面 6")],
   panel: null,
   n: 0,
   last: null,
@@ -45,7 +45,7 @@ export function runAct(desk: Desk, act: Act): Desk {
     case "tab-":
       return set({ tab: (w.tab + (act === "tab+" ? 1 : -1) + w.tabs.length) % w.tabs.length });
     case "newtab": {
-      const tabs = [...w.tabs.slice(-3), { id: 100 + next.n, name: "新标签" }];
+      const tabs = [...w.tabs.slice(-3), { id: 100 + next.n, name: "新页面" }];
       return set({ tabs, tab: tabs.length - 1 });
     }
     case "close": {
@@ -107,8 +107,16 @@ export const Desktop = memo(function Desktop({ desk }: { desk: Desk }) {
       )}
 
       <div className="wd__bar">
-        <svg viewBox="0 0 10 10" aria-hidden="true">
-          <path d="M0 0h4.5v4.5H0zM5.5 0H10v4.5H5.5zM0 5.5h4.5V10H0zM5.5 5.5H10V10H5.5z" />
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <circle cx="2" cy="2" r="1.35" />
+          <circle cx="6" cy="2" r="1.35" />
+          <circle cx="10" cy="2" r="1.35" />
+          <circle cx="2" cy="6" r="1.35" />
+          <circle cx="6" cy="6" r="1.35" />
+          <circle cx="10" cy="6" r="1.35" />
+          <circle cx="2" cy="10" r="1.35" />
+          <circle cx="6" cy="10" r="1.35" />
+          <circle cx="10" cy="10" r="1.35" />
         </svg>
         {desk.wins.map((_, i) => (
           <i key={i} data-on={i === desk.at || undefined} />

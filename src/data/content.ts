@@ -64,7 +64,7 @@ export const WORK: Work[] = [
   {
     no: "03",
     year: "2026 — 至今",
-    stack: ["Rust", "GPUI 原生界面", "Windows"],
+    stack: ["Rust", "GPUI 原生界面", "桌面端"],
     title: "strokeflow",
     client: "publieople/strokeflow",
     desc: "全局鼠标手势工具。按住右键画一笔，松手就执行：复制、关标签、切窗口都不用再找按钮。内置 66 条手势，也能按应用单独设置。",

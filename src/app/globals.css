@@ -347,17 +347,26 @@ p,.lead,.step__body,.service__body,.blog__desc{
   transition:fill var(--dur-1) var(--ease-out);
   animation:brandPop .6s var(--ease-out) 2.5s backwards
 }
-/* 悬停或键盘聚焦时，P、O 重新描一遍，句点弹一下 */
+/* 悬停或键盘聚焦时，P、O 重新描一遍，句点弹一下。
+   动画名必须和进场那条不同，同名动画不会重新开始 */
 .brand:hover .brand__mark path,.brand:focus-visible .brand__mark path{
-  animation:brandPlot .7s var(--ease-in-out) both
+  animation:brandRedraw .65s var(--ease-in-out) both
 }
 .brand:hover .brand__mark path:nth-of-type(2),.brand:focus-visible .brand__mark path:nth-of-type(2){
-  animation-delay:.14s
+  animation-delay:.12s
 }
 .brand:hover .brand__dot,.brand:focus-visible .brand__dot{
-  animation:brandPop .55s var(--ease-out) .45s both
+  animation:brandDot .55s var(--ease-out) .42s both
 }
 @keyframes brandPlot{
+  from{
+    stroke-dashoffset:1
+  }
+  to{
+    stroke-dashoffset:0
+  }
+}
+@keyframes brandRedraw{
   from{
     stroke-dashoffset:1
   }
@@ -376,6 +385,17 @@ p,.lead,.step__body,.service__body,.blog__desc{
   }
   to{
     opacity:1;
+    transform:scale(1) rotate(0)
+  }
+}
+@keyframes brandDot{
+  0%{
+    transform:scale(.2) rotate(-90deg)
+  }
+  55%{
+    transform:scale(1.5) rotate(0)
+  }
+  to{
     transform:scale(1) rotate(0)
   }
 }
